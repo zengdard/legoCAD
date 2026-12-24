@@ -1,0 +1,123 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legocad"
+dynamic = ["version"]
+description = "Génération de sets LEGO constructibles : volume -> briques -> notice, DSL JSON sans exécution de code"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["lego", "ldraw", "voxel", "cad", "brick"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+# Cœur léger : le pipeline volume -> briques n'a aucune dépendance hors
+# bibliothèque standard ; Pillow sert aux imports d'images et aux vues.
+dependencies = [
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.30"]
+vision = ["onnxruntime>=1.18", "numpy>=1.26"]
+mcp = ["fastmcp>=0.4"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pip-audit>=2.7",
+]
+
+[project.scripts]
+legocad = "legocad.make_model:main"
+legocad-generate = "legocad.generation_cli:main"
+legocad-bench = "legocad.bench:main"
+legocad-generation-bench = "legocad.generation_bench:main"
+legocad-brickbench = "legocad.brickbench:main"
+legocad-web = "legocad.web.server:main"
+legocad-mcp = "legocad.mcp_server:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+legocad = ["data/*.json"]
+"legocad.web" = ["*.html", "*.css"]
+
+[tool.setuptools.dynamic]
+# Version unique : legocad.config.VERSION (3.0.0).
+version = { attr = "legocad.config.VERSION" }
+
+# --------------------------------------------------------------------------- #
+# Ruff — règles utiles et réalisables : erreurs critiques, imports morts,
+# exécutions dynamiques et secrets en dur. Les exceptions legacy documentées
+# sont ignorées localement (noqa) plutôt que désactivées globalement.
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tools", "tests"]
+extend-exclude = ["archive", "ldraw", "models", "out", "renders"]
+
+[tool.ruff.lint]
+select = [
+    # Erreurs critiques : syntaxe (E9), names indéfinis (F82), etc.
+    "E9", "F63", "F7", "F82",
+    # Pyflakes ciblé : imports et variables locales inutilisés.
+    "F401", "F841",
+    # Exécution dynamique / désérialisation dangereuse.
+    "S102", "S307", "S301", "S302", "S303", "S304", "S305", "S306",
+    # Appels réseau/process audités.
+    "S310", "S311", "S312", "S602", "S605",
+    # Secrets en dur.
+    "S105", "S106", "S107",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Les tests utilisent des jetons factices et des subprocess volontaires.
+"tests/*" = ["S105", "S106", "S107", "S311", "S602", "S605"]
+# Wrappers de compatibilité : runpy/sys.modules sont leur raison d'être.
+"tools/*" = ["S102"]
+"web/*" = ["S102"]
+
+# --------------------------------------------------------------------------- #
+# mypy — strict sur les modules critiques du cœur et de la génération ;
+# les modules legacy importés sont suivis sans bruit.
+# --------------------------------------------------------------------------- #
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+files = [
+    "src/legocad/paths.py",
+    "src/legocad/config.py",
+    "src/legocad/security.py",
+    "src/legocad/dsl.py",
+    "src/legocad/provenance.py",
+    "src/legocad/brief.py",
+    "src/legocad/critic.py",
+    "src/legocad/designs.py",
+    "src/legocad/generation.py",
+    "src/legocad/generation_cli.py",
+    "src/legocad/generation_bench.py",
+    "src/legocad/physical_gate.py",
+    "src/legocad/taxonomy.py",
+    "src/legocad/brickbench.py",
+]
+follow_imports = "silent"
+ignore_missing_imports = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

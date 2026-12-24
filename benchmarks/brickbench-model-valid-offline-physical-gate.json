@@ -1,0 +1,2029 @@
+{
+  "manifest": {
+    "schema_version": 2,
+    "metric_schema": "brickbench-model-valid-v2",
+    "artifact_layout": "tasks/model-NNN/workspace",
+    "benchmark": "BrickBench Model/Valid via legoCAD",
+    "created_at": "2026-12-24T14:20:59.224698+00:00",
+    "complete": true,
+    "legocad_version": "3.0.0",
+    "legocad_commit": "10086d4a14ffc71957c7a9a3d8676d41c763cdca",
+    "legocad_worktree_dirty": true,
+    "legocad_sources_sha256": {
+      "brickbench.py": "7939fa84ba9af501deb85915befd2c126b86cf3f396ddc6c07f28ed4f6b13884",
+      "brief.py": "e5ab4cb793552cc39b065f844d78008a262469eaf97c730fcddf443d4ab08730",
+      "brickify.py": "e79e193b692e96096ee70e4ce5f5118cea969aef2c88ee29abc35a4e0d3d23ca",
+      "build_catalog.py": "3017342588281ed0120ede1f0f1afa58b7f2399eeca97a7c32909ba0bd3ab40c",
+      "config.py": "18ef46e679b052b84a3d539f03ee27618a486d375508565f9426be377c6d993f",
+      "critic.py": "2f3a5b882f2417ef43d95b0438e41576b85c08afd14e18d2eb2dfd528b798fc6",
+      "designs.py": "946b68c29c918c360f181dd81f1fba673471d6697dd2d42c7396c1222d593038",
+      "generation.py": "347d67f052100605acd00fa8465de972abbd9eaf558b879ce9629ac85082b5b0",
+      "generation_cli.py": "d1ee7a9bc3766b90ecc981bb1218b8473be7a5a19ee8e02f4ceb5b85c3358a09",
+      "ldr_io.py": "77c543b1eb68a5eeebc745e4f0a964a803f5b8a8b9460abaa4012670ee01ce8f",
+      "ldraw_model.py": "6b6bb10803faad7e573858ed38dcf372fb6b3c2998c02945e0dce9431354f5ec",
+      "make_model.py": "5f9f69af3c3d4b33c836d1cb9a8b0026841f8d1b369338b4b63cbc4f730a80d9",
+      "part_rules.py": "8982aa6198ad5058601612dee07bb6e9ca4d90411a65f068e45d157a259a076f",
+      "physical_gate.py": "9b8d1a7db49d3dfdbf4b71a6467f5827a843b94ae4ebcb633e29c6524d35d1dd",
+      "snot.py": "901b27bce6695bcc13559cabc1829bafa4c351615c3a44ba2443e98b75ebcfe6",
+      "text_to_voxel.py": "43e37bd5a0cf470d6f82f533b083a7e327a31d0120ed0f02832324e8021c210e",
+      "voxel.py": "cf60c81bca5fc6e77185a448f74889d41f19fe584fda2412559477dff4d85d4e",
+      "data/pieces_catalog.json": "5ce5a9a82ce51ef125aff916677d62fe59b2c25c3b66f350e7d049b024f75b1f"
+    },
+    "python": "3.14.7",
+    "brickagent_commit": "b3df55e36c669b22ef089b13db1ee841907d09b3",
+    "brickagent_worktree_dirty": false,
+    "bricknet_commit_documented": "23ddd7b1b8759d4c0b20b2a920beef4f8129f82d",
+    "bricknet_commit_observed": "23ddd7b1b8759d4c0b20b2a920beef4f8129f82d",
+    "bricknet_worktree_dirty": false,
+    "packages": {
+      "brickagent": "0.1.0",
+      "bricknet": "0.1.1",
+      "pybullet": "3.2.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "tasks_sha256": "137dddc6147c9e16adac1e81211fbda9a897b3813403b1375fd5086a8150f347",
+    "verify_sha256": "b19ce3d215417157e262a57c22a4d84c105898fc3aca50d29297c6b2f1175627",
+    "suite_total": 100,
+    "question_count": 1719,
+    "configuration": {
+      "candidates": 3,
+      "seed": 0,
+      "use_llm": false,
+      "max_pieces": 400,
+      "timeout_seconds": 120.0,
+      "allow_aliases": true,
+      "verify": true,
+      "limit": null
+    },
+    "oracle": "BrickAgent scripts/verify.py --split model",
+    "limits": {
+      "vqa": "non exécuté",
+      "elo": "non exécuté",
+      "input": ".ldr plat legoCAD uniquement ; aucune ligne/pièce ignorée",
+      "security": "verify.py exécuté seulement sur les build.py générés et validés AST",
+      "comparison": "Ne pas comparer ce taux aux métriques internes sans protocole identique"
+    },
+    "finished_at": "2026-12-24T14:21:44.380608+00:00"
+  },
+  "summary": {
+    "total": 100,
+    "generated": 7,
+    "generation_failed": 93,
+    "converted": 7,
+    "conversion_failed": 0,
+    "verified": 7,
+    "valid": 7,
+    "invalid": 0,
+    "not_evaluated": 93,
+    "valid_rate": 0.07,
+    "valid_rate_evaluated": 1.0,
+    "mean_parts_all_failures_zero": 13.01,
+    "mean_parts_evaluated": 185.857143,
+    "mean_parts_valid": 185.857143,
+    "generation_statuses": {
+      "degraded": 6,
+      "failed": 93,
+      "ok": 1
+    },
+    "verification_statuses": {
+      "not_run": 93,
+      "valid": 7
+    },
+    "vqa": null,
+    "elo": null
+  },
+  "results": [
+    {
+      "id": "model-001",
+      "workspace_path": "tasks/model-001/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-002",
+      "workspace_path": "tasks/model-002/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-003",
+      "workspace_path": "tasks/model-003/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-004",
+      "workspace_path": "tasks/model-004/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-005",
+      "workspace_path": "tasks/model-005/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-006",
+      "workspace_path": "tasks/model-006/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 116,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 116,
+      "distinct_parts": 18,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.790457840000272,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-007",
+      "workspace_path": "tasks/model-007/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-008",
+      "workspace_path": "tasks/model-008/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-009",
+      "workspace_path": "tasks/model-009/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-010",
+      "workspace_path": "tasks/model-010/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-011",
+      "workspace_path": "tasks/model-011/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 249,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 249,
+      "distinct_parts": 26,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.7668549340005484,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-012",
+      "workspace_path": "tasks/model-012/workspace",
+      "generated": true,
+      "generation_status": "ok",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 0,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 116,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 116,
+      "distinct_parts": 18,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.7089847870001904,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-013",
+      "workspace_path": "tasks/model-013/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-014",
+      "workspace_path": "tasks/model-014/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-015",
+      "workspace_path": "tasks/model-015/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-016",
+      "workspace_path": "tasks/model-016/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-017",
+      "workspace_path": "tasks/model-017/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-018",
+      "workspace_path": "tasks/model-018/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-019",
+      "workspace_path": "tasks/model-019/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-020",
+      "workspace_path": "tasks/model-020/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-021",
+      "workspace_path": "tasks/model-021/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-022",
+      "workspace_path": "tasks/model-022/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-023",
+      "workspace_path": "tasks/model-023/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 5,
+      "conversion_aliases": [],
+      "parts": 5,
+      "distinct_parts": 3,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.4358706670000174,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-024",
+      "workspace_path": "tasks/model-024/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-025",
+      "workspace_path": "tasks/model-025/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 247,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 247,
+      "distinct_parts": 26,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.7549077559997386,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-026",
+      "workspace_path": "tasks/model-026/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-027",
+      "workspace_path": "tasks/model-027/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-028",
+      "workspace_path": "tasks/model-028/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-029",
+      "workspace_path": "tasks/model-029/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-030",
+      "workspace_path": "tasks/model-030/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-031",
+      "workspace_path": "tasks/model-031/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-032",
+      "workspace_path": "tasks/model-032/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-033",
+      "workspace_path": "tasks/model-033/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-034",
+      "workspace_path": "tasks/model-034/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-035",
+      "workspace_path": "tasks/model-035/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-036",
+      "workspace_path": "tasks/model-036/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-037",
+      "workspace_path": "tasks/model-037/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-038",
+      "workspace_path": "tasks/model-038/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-039",
+      "workspace_path": "tasks/model-039/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-040",
+      "workspace_path": "tasks/model-040/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-041",
+      "workspace_path": "tasks/model-041/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-042",
+      "workspace_path": "tasks/model-042/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-043",
+      "workspace_path": "tasks/model-043/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-044",
+      "workspace_path": "tasks/model-044/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-045",
+      "workspace_path": "tasks/model-045/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-046",
+      "workspace_path": "tasks/model-046/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-047",
+      "workspace_path": "tasks/model-047/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-048",
+      "workspace_path": "tasks/model-048/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-049",
+      "workspace_path": "tasks/model-049/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-050",
+      "workspace_path": "tasks/model-050/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-051",
+      "workspace_path": "tasks/model-051/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-052",
+      "workspace_path": "tasks/model-052/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-053",
+      "workspace_path": "tasks/model-053/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-054",
+      "workspace_path": "tasks/model-054/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-055",
+      "workspace_path": "tasks/model-055/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-056",
+      "workspace_path": "tasks/model-056/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-057",
+      "workspace_path": "tasks/model-057/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-058",
+      "workspace_path": "tasks/model-058/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-059",
+      "workspace_path": "tasks/model-059/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-060",
+      "workspace_path": "tasks/model-060/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-061",
+      "workspace_path": "tasks/model-061/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-062",
+      "workspace_path": "tasks/model-062/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 284,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 284,
+      "distinct_parts": 17,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.672550303999742,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-063",
+      "workspace_path": "tasks/model-063/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-064",
+      "workspace_path": "tasks/model-064/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-065",
+      "workspace_path": "tasks/model-065/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-066",
+      "workspace_path": "tasks/model-066/workspace",
+      "generated": true,
+      "generation_status": "degraded",
+      "conversion_status": "ok",
+      "verification_status": "valid",
+      "brickbench_valid": true,
+      "generation_returncode": 3,
+      "generation_error": null,
+      "delivery_status": "ok",
+      "internal_valid": true,
+      "delivery_gate_status": "valid",
+      "delivery_gate_measured": true,
+      "delivery_gate_ok": true,
+      "conversion_parts": 284,
+      "conversion_aliases": [
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        },
+        {
+          "source": "3023",
+          "resolved": "3023b",
+          "transform": "identity"
+        }
+      ],
+      "parts": 284,
+      "distinct_parts": 17,
+      "connected_components": 1,
+      "mpd_geometry_reproduced": true,
+      "mpd_reproduced_byte_for_byte": true,
+      "full_default_check": "passed",
+      "errors": [],
+      "verify_seconds": 1.6601235970001653,
+      "verification_returncode": 0,
+      "verification_error": null
+    },
+    {
+      "id": "model-067",
+      "workspace_path": "tasks/model-067/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-068",
+      "workspace_path": "tasks/model-068/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-069",
+      "workspace_path": "tasks/model-069/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-070",
+      "workspace_path": "tasks/model-070/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-071",
+      "workspace_path": "tasks/model-071/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-072",
+      "workspace_path": "tasks/model-072/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-073",
+      "workspace_path": "tasks/model-073/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-074",
+      "workspace_path": "tasks/model-074/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-075",
+      "workspace_path": "tasks/model-075/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-076",
+      "workspace_path": "tasks/model-076/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-077",
+      "workspace_path": "tasks/model-077/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-078",
+      "workspace_path": "tasks/model-078/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-079",
+      "workspace_path": "tasks/model-079/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-080",
+      "workspace_path": "tasks/model-080/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-081",
+      "workspace_path": "tasks/model-081/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-082",
+      "workspace_path": "tasks/model-082/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-083",
+      "workspace_path": "tasks/model-083/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-084",
+      "workspace_path": "tasks/model-084/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-085",
+      "workspace_path": "tasks/model-085/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-086",
+      "workspace_path": "tasks/model-086/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-087",
+      "workspace_path": "tasks/model-087/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-088",
+      "workspace_path": "tasks/model-088/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-089",
+      "workspace_path": "tasks/model-089/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-090",
+      "workspace_path": "tasks/model-090/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-091",
+      "workspace_path": "tasks/model-091/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-092",
+      "workspace_path": "tasks/model-092/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-093",
+      "workspace_path": "tasks/model-093/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-094",
+      "workspace_path": "tasks/model-094/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-095",
+      "workspace_path": "tasks/model-095/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-096",
+      "workspace_path": "tasks/model-096/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-097",
+      "workspace_path": "tasks/model-097/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-098",
+      "workspace_path": "tasks/model-098/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-099",
+      "workspace_path": "tasks/model-099/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    },
+    {
+      "id": "model-100",
+      "workspace_path": "tasks/model-100/workspace",
+      "generated": false,
+      "generation_status": "failed",
+      "conversion_status": "skipped",
+      "verification_status": "not_run",
+      "brickbench_valid": null,
+      "generation_returncode": 4,
+      "generation_error": "aucun candidat valide ne satisfait le pipeline",
+      "delivery_status": "failed",
+      "internal_valid": null
+    }
+  ]
+}

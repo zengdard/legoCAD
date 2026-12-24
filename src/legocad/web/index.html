@@ -47,7 +47,7 @@
   .tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
   label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;
     letter-spacing:.06em;color:var(--muted);margin:14px 0 7px}
-  input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:11px;
+  input[type=text],input[type=password],textarea{width:100%;border:1px solid var(--line);border-radius:11px;
     padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
   textarea{min-height:96px;resize:vertical}
   input:focus,textarea:focus{outline:2px solid #ffe08a;border-color:var(--accent-2)}
@@ -90,6 +90,7 @@
     padding:5px 8px;border-radius:8px;background:#f7f8fa}
   .check .st{font-weight:700}
   .check.ok .st{color:var(--ok)}.check.ko .st{color:var(--bad)}
+  .check.na .st{color:var(--muted)}
   .downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .dl{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--line);
     background:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:600}
@@ -151,9 +152,14 @@
       <div id="tab-text" hidden>
         <label for="prompt">Décris le modèle</label>
         <textarea id="prompt" placeholder="une petite fusée rouge et blanche avec un hublot bleu"></textarea>
-        <p class="hint">Le modèle écrit un petit programme de volume (structure-as-code),
-          exécuté dans un bac à sable puis compilé en briques. Sans clé LLM, un
-          classifieur de mots-clés choisit une forme proche.</p>
+        <p class="hint">Le LLM écrit une DSL JSON validée, jamais du code exécuté.
+          Le mode hybride compare ce candidat à un gabarit déterministe avec un
+          brief et des contraintes mesurables.</p>
+        <label style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center">
+          <input type="checkbox" id="hybrid" checked> mode hybride avec critique de candidats
+        </label>
+        <label for="candidates">Candidats LLM (1 à 4)</label>
+        <input id="candidates" type="number" min="1" max="4" value="1" style="width:80px">
       </div>
 
       <div id="tab-file" hidden>
@@ -173,6 +179,13 @@
         <div><label for="name">Nom</label><input id="name" type="text" placeholder="mon-modele"></div>
         <div><label for="width">Taille</label><input id="width" type="text" inputmode="numeric" placeholder="auto"></div>
       </div>
+
+      <label for="token">Jeton API <span class="hint" id="token-hint"></span></label>
+      <input id="token" type="password" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="LEGOCAD_API_TOKEN (si le serveur en exige un)">
+      <p class="hint">Envoyé dans l'en-tête <span class="code">Authorization: Bearer</span>
+        à chaque génération ; saisi en mémoire seulement, jamais écrit dans la page
+        ni stocké sur disque.</p>
 
       <div class="checks">
         <label><input type="checkbox" id="video"> vidéo timelapse</label>
@@ -210,10 +223,13 @@
 </footer>
 
 <script>
-const state = {shape: "house", tab: "shape", busy: false, health: null};
+const state = {shape: "house", tab: "shape", busy: false, health: null, token: ""};
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Le jeton reste en mémoire (jamais dans le HTML, jamais dans localStorage).
+$("#token").addEventListener("input", (e) => { state.token = e.target.value.trim(); });
 
 const ICONS = {house:"🏠", rocket:"🚀", car:"🚗", duck:"🦆", tree:"🌲", brick:"🧱", spaceship:"🛸", castle:"🏰", diorama:"🏘️", gingerbread:"🍪", mosaic:"🖼️"};
 
@@ -223,7 +239,11 @@ async function boot(){
     state.health = h;
     $("#health").innerHTML = `<span class="dot ${h.ok?"on":""}"></span> ` +
       (h.leocad ? "LeoCAD prêt" : "rendu 3D indisponible") +
-      (h.llm ? " · IA prête" : "");
+      (h.llm ? " · IA prête" : "") +
+      (h.auth_required ? " · jeton requis" : "");
+    if(h.auth_required){
+      $("#token-hint").textContent = "— requis par ce serveur";
+    }
   }catch(e){
     $("#health").innerHTML = `<span class="dot"></span> hors ligne`;
   }
@@ -263,25 +283,50 @@ function colorHex(code){
 function renderResult(r){
   const s = r.score || {}, v = s.values || {};
   const grade = s.grade || "?";
-  const checks = (s.checks || []).map(c => `
-    <div class="check ${c.ok?"ok":"ko"}"><span>${esc(c.name)}</span>
-      <span class="st">${c.ok?"✓":"✕"} ${esc(c.detail||"")}</span></div>`).join("");
+  const checks = (s.checks || []).map(c => {
+    // ok=true : vérifié ; ok=false : échoué ; ok=null/undefined : non vérifié (état neutre)
+    const st = c.ok === true ? "ok" : c.ok === false ? "ko" : "na";
+    const icon = c.ok === true ? "✓" : c.ok === false ? "✕" : "–";
+    const detail = (c.ok === true || c.ok === false) ? (c.detail || "") : (c.detail || "non vérifié");
+    return `<div class="check ${st}"><span>${esc(c.name)}</span>
+      <span class="st">${icon} ${esc(detail)}</span></div>`;
+  }).join("");
   const rows = (r.bom ? (r.bom.rows || []) : []);
   const bomRows = rows.slice(0, 10).map(x => `
-    <tr><td>${x.count}×</td><td><span class="sw" style="background:${colorHex(x.color)}"></span>${esc(x.part_id)}</td>
+    <tr><td>${esc(x.count)}×</td><td><span class="sw" style="background:${colorHex(x.color)}"></span>${esc(x.part_id)}</td>
     <td>${esc(x.color_name)}</td><td>${esc(x.desc||"")}</td></tr>`).join("");
   const files = r.files || {};
   const dl = [
-    files.ldr && `<a class="dl" href="${files.ldr}" download>⬇ .ldr</a>`,
-    files.notice && `<a class="dl" href="${files.notice}" target="_blank">📘 notice</a>`,
-    files.csv && `<a class="dl" href="${files.csv}" download>🧾 BOM CSV</a>`,
-    files.xml && `<a class="dl" href="${files.xml}" download>🛒 BrickLink XML</a>`,
-    files.json && `<a class="dl" href="${files.json}" download>{ } JSON</a>`,
+    files.ldr && `<a class="dl" href="${esc(files.ldr)}" download>⬇ .ldr</a>`,
+    files.notice && `<a class="dl" href="${esc(files.notice)}" target="_blank">📘 notice</a>`,
+    files.csv && `<a class="dl" href="${esc(files.csv)}" download>🧾 BOM CSV</a>`,
+    files.xml && `<a class="dl" href="${esc(files.xml)}" download>🛒 BrickLink XML</a>`,
+    files.json && `<a class="dl" href="${esc(files.json)}" download>{ } JSON</a>`,
+    files.report && `<a class="dl" href="${esc(files.report)}" target="_blank">rapport</a>`,
+    files.provenance && `<a class="dl" href="${esc(files.provenance)}" target="_blank">provenance</a>`,
+    files.vox && `<a class="dl" href="${esc(files.vox)}" download>volume JSON</a>`,
   ].filter(Boolean).join("");
   const preview = files.preview
-    ? `<a href="${files.preview}" target="_blank"><img class="preview" src="${files.preview}" alt="aperçu du modèle"></a>`
+    ? `<a href="${esc(files.preview)}" target="_blank"><img class="preview" src="${esc(files.preview)}" alt="aperçu du modèle"></a>`
     : `<div class="skeleton" style="height:200px"></div>`;
-  const note = r.source && r.source.note ? `<div class="warn">${esc(r.source.note)}</div>` : "";
+  const src = r.source || {};
+  const MODES_NOMINAL = ["llm", "shape", "ldr", "ldr-native", "image", "hybrid", "template"];
+  const banners = [];
+  if(src.note) banners.push(["", String(src.note)]);
+  if(src.warning) banners.push(["", String(src.warning)]);
+  if(src.error) banners.push(["err", String(src.error)]);
+  if(src.mode && !MODES_NOMINAL.includes(src.mode) && !src.warning && !src.error)
+    banners.push(["", "Mode dégradé : " + String(src.mode)]);
+  if(src.status === "degraded" && !src.warning && !src.error)
+    banners.push(["", "Mode dégradé : certaines contraintes ou certains candidats ont échoué."]);
+  (r.warnings || []).forEach(w =>
+    banners.push(["", "Pipeline " + String(w.code || "?") + " : " + String(w.error || "")]));
+  const note = banners.map(([cls, txt]) => `<div class="warn ${cls}">${esc(txt)}</div>`).join("");
+  const modePill = src.mode ? ` <span class="pill">mode : ${esc(src.mode)}</span>` : "";
+  const generation = r.generation || {};
+  const generationNote = generation.best_id
+    ? `<div class="hint">${esc(generation.candidates?.length || 0)} candidat(s) évalué(s) — retenu : <span class="code">${esc(generation.best_id)}</span> (${esc(generation.status || "?")})</div>`
+    : "";
   const avail = r.bom && r.bom.availability;
   const warn = avail && avail.checked && avail.unknown && avail.unknown.length
     ? `<div class="warn">${avail.unknown.length} couple(s) pièce/couleur non observés
@@ -289,7 +334,8 @@ function renderResult(r){
   $("#result").innerHTML = `
     ${preview}
     <div class="score"><div class="grade ${esc(grade)}">${esc(grade)}</div>
-      <div><b>${Math.round((s.overall||0)*100)} / 100</b><div class="hint">score de constructibilité</div></div></div>
+      <div><b>${Math.round((s.overall||0)*100)} / 100</b><div class="hint">score de constructibilité</div></div>${modePill}</div>
+    ${generationNote}
     <div class="kpis">
       <div class="kpi"><b>${r.bricks?.pieces ?? "–"}</b><span>pièces</span></div>
       <div class="kpi"><b>${r.bricks?.build_steps ?? "–"}</b><span>étapes</span></div>
@@ -335,8 +381,12 @@ async function go(){
       width: $("#width").value ? Number($("#width").value) : null,
       shape: state.tab === "shape" ? shape : "",
       prompt: state.tab === "text" ? prompt : "",
+      strategy: state.tab === "text" && $("#hybrid").checked ? "hybrid" : "legacy",
+      candidates: Number($("#candidates").value || 1),
       video: $("#video").checked,
       llm: true,
+      no_tiles: !$("#tiles").checked,
+      no_notice: !$("#notice").checked,
     };
     if(state.tab === "file"){
       const f = fileInput.files[0];
@@ -349,15 +399,37 @@ async function go(){
       url = "/api/import";
       payload = {name: $("#name").value.trim(), filename: f.name,
                  data, video: $("#video").checked,
-                 native: $("#native").checked};
+                 native: $("#native").checked,
+                 no_tiles: !$("#tiles").checked,
+                 no_notice: !$("#notice").checked};
     }
-    const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify(payload)}).then(r => r.json());
-    if(!res.ok) throw new Error(res.error || "échec de la génération");
+    const headers = {"Content-Type": "application/json"};
+    if(state.token) headers["Authorization"] = "Bearer " + state.token;
+    const http = await fetch(url, {method:"POST", headers, body: JSON.stringify(payload)});
+    const res = await http.json().catch(() =>
+      ({ok:false, error:"réponse illisible (HTTP " + http.status + ")"}));
+    if(http.status === 401)
+      throw new Error("Jeton API manquant ou invalide (401) — saisis-le dans le champ dédié.");
+    if(http.status === 429)
+      throw new Error(res.error || "Trop de requêtes (429) — réessaie dans quelques secondes.");
+    if(!http.ok || !res.ok){
+      const err = new Error(res.error || ("échec de la génération (HTTP " + http.status + ")"));
+      // Détails d'échec (422 hybride : aucun candidat valide) : warnings et
+      // statut seront affichés échappés, jamais interpolés en HTML brut.
+      const gen = res.generation || {};
+      err.warnings = Array.isArray(gen.warnings) ? gen.warnings.map(String) : [];
+      err.genStatus = gen.status ? String(gen.status) : "";
+      throw err;
+    }
     renderResult(res);
     $("#status").textContent = `terminé — ${res.job}`;
   }catch(e){
-    $("#form-error").innerHTML = `<div class="warn err">${esc(e.message)}</div>`;
+    const genStatus = e.genStatus
+      ? `<div class="hint">statut : ${esc(e.genStatus)}</div>` : "";
+    const details = (e.warnings || []).slice(0, 8)
+      .map(w => `<div class="warn">${esc(w)}</div>`).join("");
+    $("#form-error").innerHTML =
+      `<div class="warn err">${esc(e.message)}</div>${genStatus}${details}`;
     $("#result").innerHTML = `<div class="empty"><div class="big">⚠️</div><div>${esc(e.message)}</div></div>`;
     $("#status").textContent = "échec";
   }finally{

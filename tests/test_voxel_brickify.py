@@ -6,7 +6,6 @@ Lancer : python3 -m pytest tests/ -q
 import sys
 from pathlib import Path
 
-import pytest
 
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT / "tools"))
@@ -143,16 +142,34 @@ def test_pentes_sur_marche_de_trois_plaques():
     assert rep["coverage"] == 1.0 and rep["islands"] == 1
 
 
+def test_mode_symmetry_x_preserve_la_grille_et_la_constructibilite():
+    """Le mode optionnel ne sacrifie ni la couverture ni la validité."""
+    grid = voxel.VoxelGrid()
+    grid.box(0, 0, 0, 6, 2, 6, "71")
+    grid.box(0, 2, 0, 6, 2, 3, "71")
+    model, report = brickify.brickify(
+        grid, "symmetry-mode",
+        brickify.BrickifyOptions(preserve_symmetry_x=True),
+    )
+    compiled = voxel.from_model(model)
+    assert compiled.cells == compiled.mirror_x().cells
+    assert report["symmetry_x_requested"] is True
+    assert report["coverage"] == 1.0
+    assert report["gap_count"] == 0
+    assert quality.validity(model, report)["valid"] is True
+
+
 def test_tile_cap_lisse_le_dessus():
     model, rep = _box(8, 6, 6)
     tiles = {"3070b", "3069b", "63864", "2431", "6636", "3068b",
              "26603", "87079"}
     assert rep["coverage"] == 1.0
     assert any(b["part_id"] in tiles for b in model.bricks)
+    assert model.tile_cap_cells
+    assert rep["tile_cap_count"] == len(model.tile_cap_cells)
 
 
 def test_fondation_4x4_2d():
-    from ldraw_model import _NOMINAL_H, LDU_PER_LEVEL
     model, rep = _box(12, 6, 12)
     big = {"3031", "3035"}
     assert any(b["part_id"] in big for b in model.bricks)
@@ -435,6 +452,131 @@ def test_score_qualite():
     assert sc["overall"] > 0.8
     assert sc["grade"] in ("A", "B")
     assert all("ok" in c for c in sc["checks"])
+    # disponibilité non vérifiée : None (pas 1.0), check ok=None avec
+    # detail « non vérifié », poids renormalisés, summary_line gère None
+    assert sc["values"]["availability"] is None
+    check = next(c for c in sc["checks"] if c["name"] == "Pièces disponibles")
+    assert check["ok"] is None
+    assert check["detail"] == "non vérifié"
+    assert "availability n/a" in quality.summary_line(sc)
+
+
+def test_rapport_brickify_expose_les_compteurs_totaux():
+    """Les clés historiques sont conservées ; les compteurs exacts
+    accompagnent les échantillons bornés (build_errors, tipping_joints)."""
+    model, rep = _box(8, 6, 6)
+    assert rep["build_errors"] == []
+    assert rep["build_error_count"] == 0
+    assert isinstance(rep["tipping_joints"], list)
+    assert rep["tipping_joint_count"] == 0
+    model, rep = brickify.brickify(voxel.VoxelGrid(), "vide")
+    assert rep["status"] == "EMPTY"
+    assert rep["build_error_count"] == 0
+    assert rep["tipping_joint_count"] == 0
+
+
+def test_brickify_canonicalise_l_ordre_des_cellules():
+    cells = {
+        (0, 0, 0): "4", (1, 0, 0): "1", (2, 0, 0): "4",
+        (0, 1, 0): "4", (1, 1, 0): "1", (2, 1, 0): "4",
+        (0, 2, 0): "4", (1, 2, 0): "1", (2, 2, 0): "4",
+        (0, 3, 0): "2",
+    }
+    first = voxel.VoxelGrid(dict(sorted(cells.items())))
+    second = voxel.VoxelGrid(dict(reversed(list(cells.items()))))
+    options = brickify.BrickifyOptions(clean_colors=3)
+    model_first, report_first = brickify.brickify(first, "ordered", options)
+    model_second, report_second = brickify.brickify(second, "ordered", options)
+    assert model_first.bricks == model_second.bricks
+    assert report_first == report_second
+
+
+def test_mode_symmetry_ignore_un_nettoyage_qui_casserait_les_couleurs(monkeypatch):
+    grid = voxel.VoxelGrid({(0, 0, 0): "4", (1, 0, 0): "4"})
+    monkeypatch.setattr(
+        voxel.VoxelGrid,
+        "clean_colors",
+        lambda self, *args, **kwargs: voxel.VoxelGrid({
+            (0, 0, 0): "4", (1, 0, 0): "1",
+        }),
+    )
+    model, report = brickify.brickify(
+        grid, "clean-symmetry",
+        brickify.BrickifyOptions(
+            preserve_symmetry_x=True, tile_cap=False, slopes=False
+        ),
+    )
+    assert report["symmetry_clean_skipped"] is True
+    assert voxel.from_model(model).cells == grid.cells
+
+
+def test_clean_colors_departage_les_egalites_sans_ordre_d_insertion():
+    cells = {(0, 0, 0): "4", (1, 0, 0): "1", (-1, 0, 0): "2"}
+    first = voxel.VoxelGrid(dict(sorted(cells.items())))
+    second = voxel.VoxelGrid(dict(reversed(list(cells.items()))))
+    cleaned_first = first.clean_colors(2, passes=1, preserve_colors=("1", "2"))
+    cleaned_second = second.clean_colors(2, passes=1, preserve_colors=("1", "2"))
+    assert cleaned_first.cells == cleaned_second.cells
+    assert cleaned_first.cells[(0, 0, 0)] == "2"
+
+
+def test_pente_refusee_restaure_les_tuiles(monkeypatch):
+    from legocad import slopes
+
+    grid = voxel.VoxelGrid()
+    grid.box(0, 0, 0, 6, 2, 6, "71")
+    grid.box(0, 2, 0, 6, 2, 3, "71")
+    model, _ = brickify.brickify(
+        grid, "rollback", brickify.BrickifyOptions(slopes=False)
+    )
+    before = [dict(brick) for brick in model.bricks]
+    monkeypatch.setattr(model, "try_place", lambda *args, **kwargs: False)
+    _model, stats = slopes.apply(model)
+    assert stats["slopes"] == 0
+    assert model.bricks == before
+
+
+def test_compteurs_source_excluent_le_cap_de_finition():
+    grid = voxel.VoxelGrid().box(0, 0, 0, 2, 1, 1, "4")
+    _model, report = brickify.brickify(
+        grid, "source-counts", brickify.BrickifyOptions(tile_cap=True)
+    )
+    assert report["voxels"] > grid.count()
+    assert report["source_voxel_count"] == grid.count()
+    assert report["source_covered_count"] == grid.count()
+    assert report["source_gap_count"] == 0
+    assert (report["source_covered_count"] + report["source_gap_count"]
+            == report["source_voxel_count"])
+
+
+def test_repair_rank_ne_recompense_pas_un_simple_retrecissement():
+    original = {
+        "source_voxel_count": 100, "source_covered_count": 90,
+        "source_gap_count": 10, "gap_count": 10, "islands": 2,
+    }
+    shrunk_same_coverage = {
+        "source_voxel_count": 90, "source_covered_count": 90,
+        "source_gap_count": 0, "gap_count": 0, "islands": 2,
+    }
+    assert (brickify._repair_rank(shrunk_same_coverage)
+            < brickify._repair_rank(original))
+    structural_repair = {**shrunk_same_coverage, "islands": 1}
+    # La réduction d'îlots reste autorisée malgré la perte, qui sera dégradée.
+    assert (brickify._repair_rank(structural_repair)
+            > brickify._repair_rank(original))
+
+    less_covered_original = {
+        "source_voxel_count": 100, "source_covered_count": 80,
+        "source_gap_count": 20, "gap_count": 20, "islands": 2,
+    }
+    genuinely_better = {
+        "source_voxel_count": 90, "source_covered_count": 90,
+        "source_gap_count": 0, "gap_count": 0, "islands": 2,
+    }
+    # Dix voxels source sont perdus, mais dix de plus sont couverts au total :
+    # le gain absolu reste acceptable et source_loss devra le signaler.
+    assert (brickify._repair_rank(genuinely_better)
+            > brickify._repair_rank(less_covered_original))
 
 
 def test_notice_html_sans_leocad(tmp_path):

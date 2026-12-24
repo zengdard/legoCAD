@@ -191,7 +191,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3004": {
    "id": "3004",
@@ -204,7 +216,19 @@
    "studs_x": 2.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3622": {
    "id": "3622",
@@ -217,7 +241,19 @@
    "studs_x": 3.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     30.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3010": {
    "id": "3010",
@@ -230,7 +266,19 @@
    "studs_x": 4.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     40.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3009": {
    "id": "3009",
@@ -243,7 +291,19 @@
    "studs_x": 6.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -60.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     60.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3008": {
    "id": "3008",
@@ -256,7 +316,19 @@
    "studs_x": 8.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -80.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     80.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3002": {
    "id": "3002",
@@ -269,7 +341,19 @@
    "studs_x": 3.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     30.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3003": {
    "id": "3003",
@@ -282,7 +366,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3001": {
    "id": "3001",
@@ -295,7 +391,19 @@
    "studs_x": 4.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     40.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "2456": {
    "id": "2456",
@@ -308,7 +416,19 @@
    "studs_x": 6.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -60.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     60.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3007": {
    "id": "3007",
@@ -321,7 +441,19 @@
    "studs_x": 8.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -80.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     80.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3024": {
    "id": "3024",
@@ -334,7 +466,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3023": {
    "id": "3023",
@@ -347,7 +491,19 @@
    "studs_x": 2.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     20.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3623": {
    "id": "3623",
@@ -360,7 +516,19 @@
    "studs_x": 3.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     30.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3710": {
    "id": "3710",
@@ -373,7 +541,19 @@
    "studs_x": 4.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     40.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3666": {
    "id": "3666",
@@ -386,7 +566,19 @@
    "studs_x": 6.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -60.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     60.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3460": {
    "id": "3460",
@@ -399,7 +591,19 @@
    "studs_x": 8.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -80.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     80.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3022": {
    "id": "3022",
@@ -412,7 +616,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "3020": {
    "id": "3020",
@@ -425,7 +641,19 @@
    "studs_x": 4.0,
    "studs_z": 2.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     40.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "3795": {
    "id": "3795",
@@ -438,7 +666,19 @@
    "studs_x": 6.0,
    "studs_z": 2.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -60.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     60.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "3034": {
    "id": "3034",
@@ -451,7 +691,19 @@
    "studs_x": 8.0,
    "studs_z": 2.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -80.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     80.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "3031": {
    "id": "3031",
@@ -464,7 +716,19 @@
    "studs_x": 4.0,
    "studs_z": 4.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -40.0
+    ],
+    "hi": [
+     40.0,
+     8.0,
+     40.0
+    ]
+   }
   },
   "3035": {
    "id": "3035",
@@ -477,7 +741,19 @@
    "studs_x": 8.0,
    "studs_z": 4.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -80.0,
+     -4.0,
+     -40.0
+    ],
+    "hi": [
+     80.0,
+     8.0,
+     40.0
+    ]
+   }
   },
   "3070b": {
    "id": "3070b",
@@ -490,7 +766,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3069b": {
    "id": "3069b",
@@ -503,7 +791,19 @@
    "studs_x": 2.0,
    "studs_z": 1.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     20.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "63864": {
    "id": "63864",
@@ -516,7 +816,19 @@
    "studs_x": 3.0,
    "studs_z": 1.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     30.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "2431": {
    "id": "2431",
@@ -529,7 +841,19 @@
    "studs_x": 4.0,
    "studs_z": 1.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     40.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "6636": {
    "id": "6636",
@@ -542,7 +866,19 @@
    "studs_x": 6.0,
    "studs_z": 1.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -60.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     60.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "3068b": {
    "id": "3068b",
@@ -555,7 +891,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     0.0,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "87079": {
    "id": "87079",
@@ -568,7 +916,19 @@
    "studs_x": 4.0,
    "studs_z": 2.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     0.0,
+     -20.0
+    ],
+    "hi": [
+     40.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "26603": {
    "id": "26603",
@@ -581,7 +941,19 @@
    "studs_x": 3.0,
    "studs_z": 2.0,
    "height_brick_units": 0.333,
-   "kind": "tile"
+   "kind": "tile",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     0.0,
+     -20.0
+    ],
+    "hi": [
+     30.0,
+     8.0,
+     20.0
+    ]
+   }
   },
   "3040b": {
    "id": "3040b",
@@ -594,7 +966,19 @@
    "studs_x": 1.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3665": {
    "id": "3665",
@@ -607,7 +991,19 @@
    "studs_x": 1.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3043": {
    "id": "3043",
@@ -620,7 +1016,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 1.667,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     0.0,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3039": {
    "id": "3039",
@@ -633,7 +1041,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3298": {
    "id": "3298",
@@ -646,7 +1066,19 @@
    "studs_x": 2.0,
    "studs_z": 3.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -50.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3299": {
    "id": "3299",
@@ -659,7 +1091,19 @@
    "studs_x": 4.0,
    "studs_z": 2.0,
    "height_brick_units": 0.583,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     10.0,
+     -20.0
+    ],
+    "hi": [
+     40.0,
+     24.0,
+     20.0
+    ]
+   }
   },
   "3037": {
    "id": "3037",
@@ -672,7 +1116,19 @@
    "studs_x": 4.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -40.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     40.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "4286": {
    "id": "4286",
@@ -685,7 +1141,19 @@
    "studs_x": 1.0,
    "studs_z": 3.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -50.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "4871": {
    "id": "4871",
@@ -698,7 +1166,19 @@
    "studs_x": 2.0,
    "studs_z": 4.0,
    "height_brick_units": 1.167,
-   "kind": "slope"
+   "kind": "slope",
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -40.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     40.0
+    ]
+   }
   },
   "3062b": {
    "id": "3062b",
@@ -711,7 +1191,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "round"
+   "kind": "round",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3941": {
    "id": "3941",
@@ -724,7 +1216,19 @@
    "studs_x": 2.39,
    "studs_z": 2.39,
    "height_brick_units": 1.167,
-   "kind": "round"
+   "kind": "round",
+   "bounds_ldu": {
+    "lo": [
+     -20.00050491,
+     -4.0,
+     -20.00050491
+    ],
+    "hi": [
+     20.00050491,
+     24.0,
+     20.00050491
+    ]
+   }
   },
   "4032": {
    "id": "4032",
@@ -737,7 +1241,19 @@
    "studs_x": 2.39,
    "studs_z": 2.39,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -20.00052563,
+     -4.0,
+     -20.00052563
+    ],
+    "hi": [
+     20.00052563,
+     8.0,
+     20.00052563
+    ]
+   }
   },
   "3063": {
    "id": "3063",
@@ -750,7 +1266,19 @@
    "studs_x": 2.0,
    "studs_z": 2.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     30.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "4589": {
    "id": "4589",
@@ -763,7 +1291,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "3811": {
    "id": "3811",
@@ -776,7 +1316,19 @@
    "studs_x": 32.0,
    "studs_z": 32.0,
    "height_brick_units": 0.333,
-   "kind": "baseplate"
+   "kind": "baseplate",
+   "bounds_ldu": {
+    "lo": [
+     -320.0,
+     -4.0,
+     -320.0
+    ],
+    "hi": [
+     320.0,
+     4.0,
+     320.0
+    ]
+   }
   },
   "2465": {
    "id": "2465",
@@ -789,7 +1341,19 @@
    "studs_x": 16.0,
    "studs_z": 1.0,
    "height_brick_units": 1.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -160.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     160.0,
+     24.0,
+     10.0
+    ]
+   }
   },
   "6141": {
    "id": "6141",
@@ -802,7 +1366,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "85861": {
    "id": "85861",
@@ -815,7 +1391,19 @@
    "studs_x": 1.0,
    "studs_z": 1.0,
    "height_brick_units": 0.5,
-   "kind": "plate"
+   "kind": "plate",
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
   },
   "6233": {
    "id": "6233",
@@ -828,7 +1416,20 @@
    "studs_x": 3.0,
    "studs_z": 3.0,
    "height_brick_units": 2.167,
-   "kind": "brick"
+   "kind": "brick",
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     30.0,
+     48.0,
+     30.0
+    ]
+   },
+   "levels": 6
   },
   "6143": {
    "id": "6143",
@@ -841,7 +1442,311 @@
    "studs_x": 2.39,
    "studs_z": 2.39,
    "height_brick_units": 1.167,
-   "kind": "round"
+   "kind": "round",
+   "bounds_ldu": {
+    "lo": [
+     -20.000514148999997,
+     -4.0,
+     -20.000514148999997
+    ],
+    "hi": [
+     20.000514148999997,
+     24.0,
+     20.000514148999997
+    ]
+   }
+  },
+  "15068": {
+   "id": "15068",
+   "desc": "Slope Brick Curved  2 x  2 x  0.667",
+   "bbox_ldu": [
+    40,
+    29,
+    40
+   ],
+   "studs_x": 2.0,
+   "studs_z": 2.0,
+   "height_brick_units": 1.0,
+   "kind": "slope",
+   "levels": 2,
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -16.00006098,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     0.0,
+     20.0
+    ]
+   }
+  },
+  "3021": {
+   "id": "3021",
+   "desc": "Plate  2 x  3",
+   "bbox_ldu": [
+    60,
+    12,
+    40
+   ],
+   "studs_x": 3.0,
+   "studs_z": 2.0,
+   "height_brick_units": 0.333,
+   "kind": "plate",
+   "levels": 1,
+   "bounds_ldu": {
+    "lo": [
+     -30.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     30.0,
+     8.0,
+     20.0
+    ]
+   }
+  },
+  "3045": {
+   "id": "3045",
+   "desc": "Slope Brick 45  2 x  2 Double Convex",
+   "bbox_ldu": [
+    40,
+    28,
+    40
+   ],
+   "studs_x": 2.0,
+   "studs_z": 2.0,
+   "height_brick_units": 1.0,
+   "kind": "slope",
+   "levels": 3,
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -30.0
+    ],
+    "hi": [
+     30.0,
+     24.0,
+     10.0
+    ]
+   }
+  },
+  "3857": {
+   "id": "3857",
+   "desc": "Baseplate 16 x 32 with Square Corners",
+   "bbox_ldu": [
+    640,
+    8,
+    320
+   ],
+   "studs_x": 32.0,
+   "studs_z": 16.0,
+   "height_brick_units": 0.333,
+   "kind": "baseplate",
+   "levels": 1,
+   "bounds_ldu": {
+    "lo": [
+     -320.0,
+     -4.0,
+     -160.0
+    ],
+    "hi": [
+     320.0,
+     4.0,
+     160.0
+    ]
+   }
+  },
+  "4070": {
+   "id": "4070",
+   "desc": "Brick  1 x  1 with Headlight",
+   "bbox_ldu": [
+    20,
+    28,
+    20
+   ],
+   "studs_x": 1.0,
+   "studs_z": 1.0,
+   "height_brick_units": 1.0,
+   "kind": "brick",
+   "levels": 3,
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     24.0,
+     10.0
+    ]
+   }
+  },
+  "4073": {
+   "id": "4073",
+   "desc": "Name: 4073.dat",
+   "bbox_ldu": [
+    20,
+    12,
+    20
+   ],
+   "studs_x": 1.0,
+   "studs_z": 1.0,
+   "height_brick_units": 1.0,
+   "kind": "brick",
+   "levels": 1,
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -4.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
+  },
+  "4186": {
+   "id": "4186",
+   "desc": "Baseplate 48 x 48",
+   "bbox_ldu": [
+    960,
+    8,
+    960
+   ],
+   "studs_x": 48.0,
+   "studs_z": 48.0,
+   "height_brick_units": 0.333,
+   "kind": "baseplate",
+   "levels": 1,
+   "bounds_ldu": {
+    "lo": [
+     -480.0,
+     -4.0,
+     -480.0
+    ],
+    "hi": [
+     480.0,
+     4.0,
+     480.0
+    ]
+   }
+  },
+  "54200": {
+   "id": "54200",
+   "desc": "Slope Brick 31  1 x  1 x  0.667",
+   "bbox_ldu": [
+    20,
+    16,
+    20
+   ],
+   "studs_x": 1.0,
+   "studs_z": 1.0,
+   "height_brick_units": 1.0,
+   "kind": "slope",
+   "levels": 2,
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     -15.6,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     0.0,
+     10.0
+    ]
+   }
+  },
+  "85984": {
+   "id": "85984",
+   "desc": "Slope Brick 31  1 x  2 x  0.667",
+   "bbox_ldu": [
+    40,
+    16,
+    20
+   ],
+   "studs_x": 2.0,
+   "studs_z": 1.0,
+   "height_brick_units": 1.0,
+   "kind": "slope",
+   "levels": 2,
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -15.6,
+     -10.0
+    ],
+    "hi": [
+     20.0,
+     0.0,
+     10.0
+    ]
+   }
+  },
+  "98100": {
+   "id": "98100",
+   "desc": "Cone  2 x  2 Truncated",
+   "bbox_ldu": [
+    43,
+    28,
+    43
+   ],
+   "studs_x": 2.15,
+   "studs_z": 2.15,
+   "height_brick_units": 2.0,
+   "kind": "cone",
+   "levels": 3,
+   "bounds_ldu": {
+    "lo": [
+     -20.0,
+     -4.0,
+     -20.0
+    ],
+    "hi": [
+     20.0,
+     24.0,
+     20.0
+    ]
+   }
+  },
+  "98138": {
+   "id": "98138",
+   "desc": "Tile  1 x  1 Round with Groove",
+   "bbox_ldu": [
+    20,
+    8,
+    20
+   ],
+   "studs_x": 1.0,
+   "studs_z": 1.0,
+   "height_brick_units": 1.0,
+   "kind": "round",
+   "levels": 1,
+   "bounds_ldu": {
+    "lo": [
+     -10.0,
+     0.0,
+     -10.0
+    ],
+    "hi": [
+     10.0,
+     8.0,
+     10.0
+    ]
+   }
   }
+ },
+ "bounds_provenance": {
+  "source": "BrickAgent catalog.measure (LDraw surface bounds, studs included)",
+  "brickagent_commit": "b3df55e36c669b22ef089b13db1ee841907d09b3",
+  "bricknet_commit": "23ddd7b1b8759d4c0b20b2a920beef4f8129f82d",
+  "scope": "bounds_ldu des 62 pièces embarquées ; bbox_ldu/studs_x/studs_z restent les dimensions nominales curées pour la grille"
  }
 }

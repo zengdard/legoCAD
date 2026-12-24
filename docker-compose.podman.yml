@@ -1,0 +1,5 @@
+# Override pour Podman rootless :
+# podman compose -f docker-compose.yml -f docker-compose.podman.yml up --build
+services:
+  legocad:
+    userns_mode: keep-id

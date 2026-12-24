@@ -1,0 +1,189 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+      - name: Install locked environment
+        run: uv sync --frozen --all-extras
+      - name: Lint
+        run: uv run ruff check src tools web tests
+      - name: Type critical modules
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest tests -q
+      - name: CLI JSON smoke test
+        run: |
+          uv run python tools/make_model.py --shape brick --name ci \
+            --no-render --no-notice --json > /tmp/legocad-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/legocad-result.json').read_text())
+          assert result['ok'] is True
+          assert result['score']['validity']['valid'] is True
+          assert Path(result['provenance']).is_file()
+          source = json.loads(Path(result['provenance']).read_text())
+          assert source['runtime']['legocad_version'] == '3.0.0'
+          assert source['catalogs']
+          PY
+      - name: Generation CLI JSON smoke test
+        run: |
+          rm -rf /tmp/legocad-generation-ci
+          LEGOCAD_HOME=/tmp/legocad-generation-ci \
+            uv run legocad-generate 'une brique rouge' --name generation-ci \
+            --no-llm --no-render --no-notice --width 4 --json \
+            > /tmp/legocad-generation-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/legocad-generation-result.json').read_text())
+          assert result['ok'] is True
+          assert result['source']['mode'] == 'template'
+          assert result['score']['validity']['valid'] is True
+          source = json.loads(Path(result['provenance']).read_text())
+          assert source['generation']['brief']['max_width'] == 4
+          assert source['generation'].get('prompt_sha256')
+          assert 'prompt' not in source['generation']
+          assert 'prompt' not in source['generation']['brief']
+          PY
+      - name: Strict benchmark
+        run: uv run python tools/bench.py --shapes --strict --json out/bench.json
+      - name: Generation benchmark
+        run: |
+          uv run legocad-generation-bench --mode legacy-heuristic \
+            --suite tests/prompts.jsonl --json out/generation-legacy.json
+          uv run legocad-generation-bench --mode hybrid-offline \
+            --suite tests/prompts.jsonl --candidates 3 \
+            --json out/generation-bench.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          legacy = json.loads(Path('out/generation-legacy.json').read_text())
+          hybrid = json.loads(Path('out/generation-bench.json').read_text())
+          legacy_ref = json.loads(Path('benchmarks/legacy-heuristic.json').read_text())
+          hybrid_ref = json.loads(Path('benchmarks/hybrid-offline.json').read_text())
+          assert legacy['results'] == legacy_ref['results']
+          assert hybrid['results'] == hybrid_ref['results']
+          assert legacy['summary'] == legacy_ref['summary']
+          for key in (
+              'summary', 'supported_summary', 'strict_summary',
+              'strict_supported_summary', 'natural_strict_summary',
+              'natural_strict_supported_summary', 'symmetry_transformed_ids',
+              'unsupported_ids',
+          ):
+              assert hybrid[key] == hybrid_ref[key], key
+          assert hybrid['summary']['total'] == 37
+          assert hybrid['strict_summary']['total'] == 37
+          assert hybrid['natural_strict_summary']['total'] == 37
+          assert hybrid['manifest']['catalog_sha256']['data/pieces_catalog.json']
+          assert isinstance(hybrid['manifest']['runtime']['ldraw']['available'], bool)
+          supported = hybrid['supported_summary']
+          assert supported['total'] + len(hybrid['unsupported_ids']) == 37
+          comparison = {
+              'legacy_summary': legacy['summary'],
+              'hybrid_summary': hybrid['summary'],
+              'hybrid_supported_summary': supported,
+              'hybrid_strict_supported_summary': hybrid['strict_supported_summary'],
+              'hybrid_natural_strict_supported_summary': hybrid['natural_strict_supported_summary'],
+              'symmetry_transformed_ids': hybrid['symmetry_transformed_ids'],
+              'unsupported_ids': hybrid['unsupported_ids'],
+          }
+          Path('out/generation-comparison.json').write_text(
+              json.dumps(comparison, ensure_ascii=False, indent=2)
+          )
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-py${{ matrix.python-version }}
+          path: |
+            out/bench.json
+            out/generation-legacy.json
+            out/generation-bench.json
+            out/generation-comparison.json
+          if-no-files-found: error
+      - name: Build distributions
+        run: uv build
+      - name: Installed wheel smoke test
+        run: |
+          uv venv /tmp/legocad-wheel
+          uv pip install --python /tmp/legocad-wheel/bin/python dist/*.whl
+          cd /tmp
+          /tmp/legocad-wheel/bin/legocad --version
+          /tmp/legocad-wheel/bin/legocad --shape brick --name wheel \
+            --no-render --no-notice --json > /tmp/legocad-wheel-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/legocad-wheel-result.json').read_text())
+          assert result['ok'] is True
+          assert Path(result['ldr']).is_file()
+          assert Path(result['provenance']).is_file()
+          PY
+          rm -rf /tmp/legocad-wheel-generation
+          LEGOCAD_HOME=/tmp/legocad-wheel-generation \
+            /tmp/legocad-wheel/bin/legocad-generate 'une brique rouge' \
+            --name wheel-generation --no-llm --no-render --no-notice --json \
+            > /tmp/legocad-wheel-generation-result.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/legocad-wheel-generation-result.json').read_text())
+          assert result['ok'] is True
+          assert result['source']['mode'] == 'template'
+          assert Path(result['ldr']).is_file()
+          assert Path(result['provenance']).is_file()
+          PY
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build hardened image
+        run: docker build --tag legocad-ci .
+      - name: Validate Compose configuration
+        run: LEGOCAD_API_TOKEN=ci-token docker compose config --quiet
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install locked environment
+        run: uv sync --frozen --all-extras
+      - name: Export runtime dependencies
+        run: >-
+          uv export --frozen --no-dev --all-extras --no-hashes
+          --output-file /tmp/legocad-requirements.txt
+      - name: Audit dependencies
+        # Exception limitée à GHSA-rr9w-vmjp-9cg9 : correctif amont non publié
+        # sur PyPI au 2026-12-23. Contrôles et suivi dans
+        # docs/SECURITY_ADVISORIES.md. Tout autre avis fait échouer ce job.
+        run: >-
+          uv run pip-audit -r /tmp/legocad-requirements.txt
+          --ignore-vuln GHSA-rr9w-vmjp-9cg9

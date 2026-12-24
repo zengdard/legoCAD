@@ -1,16 +1,45 @@
 services:
   legocad:
     build: .
+    init: true
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
+    # UID non-root aligné sur l'utilisateur hôte pour les bind mounts.
+    # Adapter avec LEGOCAD_UID=$(id -u) LEGOCAD_GID=$(id -g) si nécessaire.
+    user: "${LEGOCAD_UID:-1000}:${LEGOCAD_GID:-1000}"
     environment:
-      # facultatif : active le mode texte par LLM
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
-      # pas de LeoCAD dans le conteneur : rendu SVG isométrique
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LEGOCAD_NO_RENDER: "1"
+      # Requis même en local : le processus écoute sur 0.0.0.0 dans le
+      # conteneur. Le port reste publié sur le loopback de l'hôte.
+      LEGOCAD_API_TOKEN: ${LEGOCAD_API_TOKEN:?Définissez LEGOCAD_API_TOKEN dans .env}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
     volumes:
-      - ./out:/app/out
-      - ./models:/app/models
-      # pour importer n'importe quelle pièce LDraw (optionnel, ~615 Mo) :
-      # - ./ldraw:/app/ldraw:ro
+      - ./out:/app/out:z
+      - ./models:/app/models:z
+      # Bibliothèque LDraw optionnelle, toujours en lecture seule :
+      # - ./ldraw:/app/ldraw:ro:z
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     restart: unless-stopped
+    stop_grace_period: 10s

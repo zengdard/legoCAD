@@ -1,0 +1,1654 @@
+{
+  "mode": "legacy-heuristic",
+  "manifest": {
+    "schema_version": 2,
+    "created_at": "2026-12-24T12:42:39.310847+00:00",
+    "prompt_suite": "tests/prompts.jsonl",
+    "prompt_suite_sha256": "69edaae8db8f3a64c09a15d5b353be10086c3e060d51f31d12265e58c73af24d",
+    "runtime": {
+      "legocad_version": "3.0.0",
+      "python": "3.14.7",
+      "python_implementation": "CPython",
+      "platform": "Linux",
+      "machine": "x86_64",
+      "git": {
+        "available": true,
+        "commit": "10086d4a14ffc71957c7a9a3d8676d41c763cdca",
+        "dirty": true
+      },
+      "ldraw": {
+        "available": true
+      }
+    },
+    "catalog_sha256": {
+      "data/pieces_catalog.json": "da641abca9c5c863da34b7efe12875530a3ce7d1bc232f36b2f98af26b0f7947",
+      "data/part_colors.json": "044e0ec32bace5b8df638191270869bc3145c1255adf463d6219311b369a3169",
+      "data/bricklink_colors.json": "5dc6992835bbe1ff5cd345b73107c9fc6382895cae7593eff5658a67ad873647"
+    },
+    "configuration": {
+      "classifier": "legacy-keyword-v1",
+      "brickify_options": {
+        "tiles_on_top": true,
+        "use_2x": true,
+        "max_parts_per_step": 12,
+        "add_steps": true,
+        "bond": "running",
+        "alternate_axis": true,
+        "clean_colors": 3,
+        "preserve_colors": [],
+        "repair_islands": true,
+        "slopes": true,
+        "foundation": true,
+        "baseplate": true,
+        "repair_gaps": true,
+        "tile_cap": true,
+        "preserve_symmetry_x": false,
+        "round_parts": true,
+        "snot_banners": 0,
+        "max_components": 1,
+        "stud_rate": 0.0,
+        "report_levels": false
+      },
+      "option_sources": {}
+    },
+    "comparison": {
+      "scope": "Comparaison de deux pipelines complets à compilateur et suite identiques ; ce n'est pas une ablation du routage ou des gabarits.",
+      "intentional_difference": "legacy preserve_colors=() et preserve_symmetry_x=False ; hybride preserve_colors=brief.colors et preserve_symmetry_x=(brief.symmetry is True) pour chaque prompt. Les autres options BrickifyOptions sont celles du manifeste ; le candidat retenu enregistre les siennes. Les réparations et finitions annulées sont exposées dans report_summary."
+    },
+    "metric_schema": {
+      "summary": "compiled-model-v2: grille du modèle, symétrie géométrie <= 0.05",
+      "category": "prédiction du classifieur comparée à expected.category"
+    },
+    "note": "Ancien classificateur par mots-clés + compilateur actuel. Référence avant hybridation, pas une évaluation esthétique humaine."
+  },
+  "summary": {
+    "total": 37,
+    "valid": 37,
+    "category_accuracy": 0.5405,
+    "color_compliance": 0.3784,
+    "budget_compliance": 0.9189,
+    "all_objective_checks": 6,
+    "mean_pieces": 584.2432,
+    "mean_types": 29.1892,
+    "mean_dominant_share": 0.2134
+  },
+  "results": [
+    {
+      "id": "house-01",
+      "prompt": "une maison rouge avec deux fenêtres et moins de 1500 pièces",
+      "expected": {
+        "category": "house",
+        "colors": [
+          "4"
+        ],
+        "max_pieces": 1500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "house-02",
+      "prompt": "un chalet blanc avec un toit bleu, large de 16 studs et 2000 pièces maximum",
+      "expected": {
+        "category": "house",
+        "colors": [
+          "15",
+          "1"
+        ],
+        "max_width": 16,
+        "max_pieces": 2000
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": false,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "house-03",
+      "prompt": "une maison verte symétrique avec une porte et deux arbres, 1800 pièces max",
+      "expected": {
+        "category": "house",
+        "colors": [
+          "2"
+        ],
+        "max_pieces": 1800,
+        "symmetry": true
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "house-04",
+      "prompt": "une petite maison jaune avec moins de 800 pièces",
+      "expected": {
+        "category": "house",
+        "colors": [
+          "14"
+        ],
+        "max_pieces": 800
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": false,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "house-05",
+      "prompt": "une villa blanche avec un garage et un toit rouge, 2500 pièces maximum",
+      "expected": {
+        "category": "house",
+        "colors": [
+          "15",
+          "4"
+        ],
+        "max_pieces": 2500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "castle-01",
+      "prompt": "un château fort gris avec deux tours et moins de 3000 pièces",
+      "expected": {
+        "category": "castle",
+        "colors": [
+          "71"
+        ],
+        "max_pieces": 3000
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "castle-02",
+      "prompt": "un château rouge et blanc avec un pont-levis, 2500 pièces max",
+      "expected": {
+        "category": "castle",
+        "colors": [
+          "4",
+          "15"
+        ],
+        "max_pieces": 2500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "castle-03",
+      "prompt": "un château symétrique avec quatre tours et 4000 pièces maximum",
+      "expected": {
+        "category": "castle",
+        "max_pieces": 4000,
+        "symmetry": true
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "castle-04",
+      "prompt": "un petit château bleu avec moins de 1200 pièces",
+      "expected": {
+        "category": "castle",
+        "colors": [
+          "1"
+        ],
+        "max_pieces": 1200
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "castle-05",
+      "prompt": "un château avec un donjon et une douve, 3500 pièces max",
+      "expected": {
+        "category": "castle",
+        "max_pieces": 3500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "rocket-01",
+      "prompt": "une fusée rouge et blanche avec moins de 800 pièces",
+      "expected": {
+        "category": "rocket",
+        "colors": [
+          "4",
+          "15"
+        ],
+        "max_pieces": 800
+      },
+      "predicted_category": "rocket",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 241,
+      "voxels": 1104,
+      "source_voxels": 975,
+      "measurement_grid": "compiled_model",
+      "size": [
+        11,
+        28,
+        11
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 24,
+      "dominant_share": 0.203,
+      "entropy": 0.855,
+      "symmetry_mismatch": 0.1128,
+      "flags": []
+    },
+    {
+      "id": "rocket-02",
+      "prompt": "une fusée bleue avec trois ailerons et 1000 pièces maximum",
+      "expected": {
+        "category": "rocket",
+        "colors": [
+          "1"
+        ],
+        "max_pieces": 1000
+      },
+      "predicted_category": "rocket",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 241,
+      "voxels": 1104,
+      "source_voxels": 975,
+      "measurement_grid": "compiled_model",
+      "size": [
+        11,
+        28,
+        11
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 24,
+      "dominant_share": 0.203,
+      "entropy": 0.855,
+      "symmetry_mismatch": 0.1128,
+      "flags": []
+    },
+    {
+      "id": "rocket-03",
+      "prompt": "une fusée symétrique argentée avec un hublot, 900 pièces max",
+      "expected": {
+        "category": "rocket",
+        "colors": [
+          "71"
+        ],
+        "max_pieces": 900,
+        "symmetry": true
+      },
+      "predicted_category": "rocket",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": false
+      },
+      "pieces": 241,
+      "voxels": 1104,
+      "source_voxels": 975,
+      "measurement_grid": "compiled_model",
+      "size": [
+        11,
+        28,
+        11
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 24,
+      "dominant_share": 0.203,
+      "entropy": 0.855,
+      "symmetry_mismatch": 0.1128,
+      "flags": []
+    },
+    {
+      "id": "rocket-04",
+      "prompt": "une petite fusée jaune avec moins de 500 pièces",
+      "expected": {
+        "category": "rocket",
+        "colors": [
+          "14"
+        ],
+        "max_pieces": 500
+      },
+      "predicted_category": "rocket",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 241,
+      "voxels": 1104,
+      "source_voxels": 975,
+      "measurement_grid": "compiled_model",
+      "size": [
+        11,
+        28,
+        11
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 24,
+      "dominant_share": 0.203,
+      "entropy": 0.855,
+      "symmetry_mismatch": 0.1128,
+      "flags": []
+    },
+    {
+      "id": "rocket-05",
+      "prompt": "une fusée avec un pas de tir orange et 1200 pièces maximum",
+      "expected": {
+        "category": "rocket",
+        "colors": [
+          "25"
+        ],
+        "max_pieces": 1200
+      },
+      "predicted_category": "rocket",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 241,
+      "voxels": 1104,
+      "source_voxels": 975,
+      "measurement_grid": "compiled_model",
+      "size": [
+        11,
+        28,
+        11
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 24,
+      "dominant_share": 0.203,
+      "entropy": 0.855,
+      "symmetry_mismatch": 0.1128,
+      "flags": []
+    },
+    {
+      "id": "spaceship-01",
+      "prompt": "un vaisseau spatial gris et bleu avec moins de 1500 pièces",
+      "expected": {
+        "category": "spaceship",
+        "colors": [
+          "71",
+          "1"
+        ],
+        "max_pieces": 1500
+      },
+      "predicted_category": "spaceship",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 428,
+      "voxels": 3029,
+      "source_voxels": 2346,
+      "measurement_grid": "compiled_model",
+      "size": [
+        22,
+        16,
+        22
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 33,
+      "dominant_share": 0.161,
+      "entropy": 0.867,
+      "symmetry_mismatch": 0.1851,
+      "flags": []
+    },
+    {
+      "id": "spaceship-02",
+      "prompt": "un vaisseau Classic Space avec deux réacteurs et 1800 pièces max",
+      "expected": {
+        "category": "spaceship",
+        "max_pieces": 1800
+      },
+      "predicted_category": "spaceship",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 428,
+      "voxels": 3029,
+      "source_voxels": 2346,
+      "measurement_grid": "compiled_model",
+      "size": [
+        22,
+        16,
+        22
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 33,
+      "dominant_share": 0.161,
+      "entropy": 0.867,
+      "symmetry_mismatch": 0.1851,
+      "flags": []
+    },
+    {
+      "id": "spaceship-03",
+      "prompt": "un vaisseau symétrique blanc et rouge avec 1600 pièces maximum",
+      "expected": {
+        "category": "spaceship",
+        "colors": [
+          "15",
+          "4"
+        ],
+        "max_pieces": 1600,
+        "symmetry": true
+      },
+      "predicted_category": "spaceship",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": false
+      },
+      "pieces": 428,
+      "voxels": 3029,
+      "source_voxels": 2346,
+      "measurement_grid": "compiled_model",
+      "size": [
+        22,
+        16,
+        22
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 33,
+      "dominant_share": 0.161,
+      "entropy": 0.867,
+      "symmetry_mismatch": 0.1851,
+      "flags": []
+    },
+    {
+      "id": "spaceship-04",
+      "prompt": "un petit vaisseau vert avec moins de 900 pièces",
+      "expected": {
+        "category": "spaceship",
+        "colors": [
+          "2"
+        ],
+        "max_pieces": 900
+      },
+      "predicted_category": "spaceship",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 428,
+      "voxels": 3029,
+      "source_voxels": 2346,
+      "measurement_grid": "compiled_model",
+      "size": [
+        22,
+        16,
+        22
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 33,
+      "dominant_share": 0.161,
+      "entropy": 0.867,
+      "symmetry_mismatch": 0.1851,
+      "flags": []
+    },
+    {
+      "id": "car-01",
+      "prompt": "une voiture rouge avec quatre roues et moins de 800 pièces",
+      "expected": {
+        "category": "car",
+        "colors": [
+          "4"
+        ],
+        "max_pieces": 800
+      },
+      "predicted_category": "car",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 247,
+      "voxels": 1582,
+      "source_voxels": 1330,
+      "measurement_grid": "compiled_model",
+      "size": [
+        18,
+        13,
+        8
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 26,
+      "dominant_share": 0.186,
+      "entropy": 0.849,
+      "symmetry_mismatch": 0.0613,
+      "flags": []
+    },
+    {
+      "id": "car-02",
+      "prompt": "une voiture bleue symétrique avec 900 pièces maximum",
+      "expected": {
+        "category": "car",
+        "colors": [
+          "1"
+        ],
+        "max_pieces": 900,
+        "symmetry": true
+      },
+      "predicted_category": "car",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": false
+      },
+      "pieces": 247,
+      "voxels": 1582,
+      "source_voxels": 1330,
+      "measurement_grid": "compiled_model",
+      "size": [
+        18,
+        13,
+        8
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 26,
+      "dominant_share": 0.186,
+      "entropy": 0.849,
+      "symmetry_mismatch": 0.0613,
+      "flags": []
+    },
+    {
+      "id": "car-03",
+      "prompt": "une voiture jaune avec une galerie et 700 pièces max",
+      "expected": {
+        "category": "car",
+        "colors": [
+          "14"
+        ],
+        "max_pieces": 700
+      },
+      "predicted_category": "car",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 247,
+      "voxels": 1582,
+      "source_voxels": 1330,
+      "measurement_grid": "compiled_model",
+      "size": [
+        18,
+        13,
+        8
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 26,
+      "dominant_share": 0.186,
+      "entropy": 0.849,
+      "symmetry_mismatch": 0.0613,
+      "flags": []
+    },
+    {
+      "id": "car-04",
+      "prompt": "une petite voiture blanche avec moins de 500 pièces",
+      "expected": {
+        "category": "car",
+        "colors": [
+          "15"
+        ],
+        "max_pieces": 500
+      },
+      "predicted_category": "car",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 247,
+      "voxels": 1582,
+      "source_voxels": 1330,
+      "measurement_grid": "compiled_model",
+      "size": [
+        18,
+        13,
+        8
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 26,
+      "dominant_share": 0.186,
+      "entropy": 0.849,
+      "symmetry_mismatch": 0.0613,
+      "flags": []
+    },
+    {
+      "id": "tree-01",
+      "prompt": "un sapin vert avec un tronc marron et moins de 600 pièces",
+      "expected": {
+        "category": "tree",
+        "colors": [
+          "2",
+          "70"
+        ],
+        "max_pieces": 600
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "tree-02",
+      "prompt": "un arbre symétrique avec des fruits rouges et 800 pièces max",
+      "expected": {
+        "category": "tree",
+        "colors": [
+          "4"
+        ],
+        "max_pieces": 800,
+        "symmetry": true
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "tree-03",
+      "prompt": "un grand sapin de 30 plaques de haut avec moins de 1000 pièces",
+      "expected": {
+        "category": "tree",
+        "max_height": 30,
+        "max_pieces": 1000
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": true,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "robot-01",
+      "prompt": "un robot gris et bleu avec deux bras et moins de 1500 pièces",
+      "expected": {
+        "category": "robot",
+        "colors": [
+          "71",
+          "1"
+        ],
+        "max_pieces": 1500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "robot-02",
+      "prompt": "un robot rouge symétrique avec une antenne et 1200 pièces max",
+      "expected": {
+        "category": "robot",
+        "colors": [
+          "4"
+        ],
+        "max_pieces": 1200,
+        "symmetry": true
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "robot-03",
+      "prompt": "un petit robot jaune avec moins de 700 pièces",
+      "expected": {
+        "category": "robot",
+        "colors": [
+          "14"
+        ],
+        "max_pieces": 700
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": false,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "animal-01",
+      "prompt": "un canard jaune avec un bec orange et moins de 400 pièces",
+      "expected": {
+        "category": "animal",
+        "colors": [
+          "14",
+          "25"
+        ],
+        "max_pieces": 400
+      },
+      "predicted_category": "duck",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 111,
+      "voxels": 713,
+      "source_voxels": 553,
+      "measurement_grid": "compiled_model",
+      "size": [
+        16,
+        5,
+        10
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 17,
+      "dominant_share": 0.171,
+      "entropy": 0.881,
+      "symmetry_mismatch": 0.0249,
+      "flags": []
+    },
+    {
+      "id": "animal-02",
+      "prompt": "un oiseau bleu symétrique avec 600 pièces maximum",
+      "expected": {
+        "category": "animal",
+        "colors": [
+          "1"
+        ],
+        "max_pieces": 600,
+        "symmetry": true
+      },
+      "predicted_category": "duck",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 111,
+      "voxels": 713,
+      "source_voxels": 553,
+      "measurement_grid": "compiled_model",
+      "size": [
+        16,
+        5,
+        10
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 17,
+      "dominant_share": 0.171,
+      "entropy": 0.881,
+      "symmetry_mismatch": 0.0249,
+      "flags": []
+    },
+    {
+      "id": "animal-03",
+      "prompt": "un petit animal marron avec moins de 500 pièces",
+      "expected": {
+        "category": "animal",
+        "colors": [
+          "70"
+        ],
+        "max_pieces": 500
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": false,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "diorama-01",
+      "prompt": "un village avec deux maisons et un arbre, 2500 pièces max",
+      "expected": {
+        "category": "diorama",
+        "max_pieces": 2500
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "diorama-02",
+      "prompt": "un diorama symétrique avec une maison et un étang, 3000 pièces maximum",
+      "expected": {
+        "category": "diorama",
+        "max_pieces": 3000,
+        "symmetry": true
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "diorama-03",
+      "prompt": "une ferme rouge avec deux arbres et moins de 2200 pièces",
+      "expected": {
+        "category": "diorama",
+        "colors": [
+          "4"
+        ],
+        "max_pieces": 2200
+      },
+      "predicted_category": "tree",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 379,
+      "voxels": 1185,
+      "source_voxels": 1010,
+      "measurement_grid": "compiled_model",
+      "size": [
+        13,
+        23,
+        12
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 19,
+      "dominant_share": 0.208,
+      "entropy": 0.817,
+      "symmetry_mismatch": 0.0,
+      "flags": [
+        "trop_de_1x1"
+      ]
+    },
+    {
+      "id": "other-01",
+      "prompt": "une création originale avec des formes géométriques et moins de 1000 pièces",
+      "expected": {
+        "category": "unknown",
+        "max_pieces": 1000
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": true,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    },
+    {
+      "id": "other-02",
+      "prompt": "un monument bleu et blanc symétrique avec 2000 pièces maximum",
+      "expected": {
+        "category": "unknown",
+        "colors": [
+          "1",
+          "15"
+        ],
+        "max_pieces": 2000,
+        "symmetry": true
+      },
+      "predicted_category": "house",
+      "valid": true,
+      "checks": {
+        "category": false,
+        "colors": false,
+        "max_width": true,
+        "max_height": true,
+        "max_depth": true,
+        "max_pieces": true,
+        "min_pieces": true,
+        "symmetry": true
+      },
+      "pieces": 951,
+      "voxels": 5469,
+      "source_voxels": 4751,
+      "measurement_grid": "compiled_model",
+      "size": [
+        20,
+        28,
+        16
+      ],
+      "coverage": 1.0,
+      "coverage_vs_source": null,
+      "retry_dropped_voxels": 0,
+      "retained_source_voxels": null,
+      "source_loss": false,
+      "stability": 0.9,
+      "types": 36,
+      "dominant_share": 0.244,
+      "entropy": 0.797,
+      "symmetry_mismatch": 0.0327,
+      "flags": []
+    }
+  ]
+}

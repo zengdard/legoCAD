@@ -1,34 +1,27 @@
 #!/usr/bin/env python3
-"""Lance le runner de sandbox en sous-processus borné dans le temps.
+"""Compatibilité ``tools/sandbox_exec.py`` : wrapper léger vers ``legocad.sandbox_exec``.
 
-Séparé du serveur MCP pour garder chaque fichier lisible : la commande est
-une liste d'arguments constante, sans interpréteur de commandes.
+Le cœur du projet est le package ``src/legocad/`` (voir ``pyproject.toml``).
+Ce fichier préserve les anciennes commandes et les anciens imports depuis un
+clone non installé :
+
+- ``python3 tools/sandbox_exec.py ...`` exécute ``legocad.sandbox_exec`` via ``runpy`` ;
+- ``import sandbox_exec`` (avec ``tools/`` dans ``sys.path``) réexporte le module
+  ``legocad.sandbox_exec`` (échange dans ``sys.modules``).
+
+Ne pas ajouter de logique ici : toute évolution va dans ``src/legocad/``.
 """
-from __future__ import annotations
-
-import json
-import subprocess
+import runpy
+import sys
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parent.parent
-TIMEOUT_S = 120
+_SRC = str(Path(__file__).resolve().parent.parent / "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 
+if __name__ == "__main__":
+    runpy.run_module("legocad.sandbox_exec", run_name="__main__", alter_sys=True)
+else:
+    from legocad import sandbox_exec as _impl
 
-def run_sandbox(spec: dict) -> dict:
-    """Écrit la spec, exécute sandbox_runner.py, retourne son résultat JSON."""
-    spec_path = PROJECT / "out" / "_sandbox_spec.json"
-    res_path = PROJECT / "out" / "_sandbox_result.json"
-    spec_path.parent.mkdir(parents=True, exist_ok=True)
-    spec_path.write_text(json.dumps(spec, ensure_ascii=False))
-    res_path.unlink(missing_ok=True)
-    try:
-        res = subprocess.run(
-            ["python3", "tools/sandbox_runner.py", str(spec_path), str(res_path)],
-            capture_output=True, text=True, timeout=TIMEOUT_S,
-            cwd=str(PROJECT), shell=False)
-    except subprocess.TimeoutExpired:
-        return {"ok": False, "error": f"Timeout : script trop long (max {TIMEOUT_S} s)"}
-    if not res_path.exists():
-        return {"ok": False, "error": "Le sandbox a crashé",
-                "sandbox_stderr": res.stderr[-800:]}
-    return json.loads(res_path.read_text())
+    sys.modules[__name__] = _impl

@@ -141,3 +141,50 @@ def test_collision_toujours_bloquee():
     m.place("3001", 0, 0, 0, "4")
     with pytest.raises(CollisionError):
         m.place("3001", 1, 0, 0, "1")
+
+
+# --- régression : marquage par charge de joint + compteurs totaux ----- #
+
+def test_deux_tours_independantes_dont_une_bascule():
+    """Seules les pièces de la **charge** du joint qui bascule sont marquées,
+    pas toutes celles dont la base est >= y : l'autre tour, indépendante et
+    plus haute, garde son score."""
+    m = _m()
+    # tour A : brique 2x4 au sol + brique en porte-à-faux (1 colonne d'appui)
+    m.place("3001", 0, 0, 0, "4")
+    m.place("3001", 3, 0, 3, "1")
+    # tour B indépendante, plus haute, empilement droit : stable
+    m.place("3001", 20, 0, 0, "4")
+    m.place("3001", 20, 0, 3, "4")
+    m.place("3001", 20, 0, 6, "4")
+    r = st.analyze(m)
+    assert r["tipping_joint_count"] == 1
+    joint = r["tipping_joints"][0]
+    assert joint["y"] == 3
+    assert joint["load"] == 1
+    assert joint["pieces"] == [1]        # seule la brique de la tour A
+    # la tour B n'est pas pénalisée : min = 0.5 (tour A), moyenne exacte
+    assert r["min_stability"] == 0.5
+    assert r["mean_stability"] == round((1.0 + 0.5 + 1.0 + 1.0 + 1.0) / 5, 3)
+    assert r["overhang_cells"] == 1
+
+
+def test_compteurs_totaux_sans_troncature_silencieuse():
+    """weak/tipping_joints sont des échantillons bornés pour l'affichage ;
+    les compteurs weak_total/tipping_joint_count portent le total exact."""
+    m = _m()
+    for i in range(20):
+        m.place("3005", i * 2, 0, 6, "4")   # 20 briques flottantes
+    r = st.analyze(m)
+    assert r["weak_total"] == 20
+    assert len(r["weak"]) == 12             # échantillon borné
+    assert r["tipping_joint_count"] == 0
+    assert r["tipping_joints"] == []
+    assert "joint(s) instable(s)" not in st.summary_line(r)
+
+
+def test_modele_vide_expose_les_compteurs():
+    r = st.analyze(_m())
+    assert r["weak_total"] == 0
+    assert r["tipping_joint_count"] == 0
+    assert r["weak"] == [] and r["tipping_joints"] == []

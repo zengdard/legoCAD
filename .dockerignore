@@ -1,12 +1,35 @@
+# --- VCS et fichiers locaux -------------------------------------------------
 .git
 .gitignore
+.env
+.env.*
+!.env.example
+.mimosa/
+.v2c/
+.video_agent/
+.zcode/
+.venv/
+node_modules/
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+.coverage/
+htmlcov/
+
+# --- lourdeurs / régénérable ------------------------------------------------
 ldraw/
 out/
 renders/
 models/
-parts_index_cache.json
 __pycache__/
 .pytest_cache/
 *.pyc
-.venv/
-node_modules/
+
+# --- code archivé (v1), inutile à l'exécution -------------------------------
+archive/
+
+# NOTE : parts_index_cache.json est VOLONTAIREMENT inclus dans l'image.
+# Sans lui, tools/parts_index.py tenterait d'écrire son cache à la racine
+# du projet au premier usage, ce qui échouerait sur un rootfs read_only.
