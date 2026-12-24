@@ -17,9 +17,11 @@ ni le VQA ni l'ELO et ne produit pas un classement officiel.
 Le commit BrickAgent, le hash des tâches et, lorsqu'il est présent, le commit
 du clone sibling BrickNet sont vérifiés avant le run. Le manifeste schéma 3
 enregistre aussi les états dirty, le commit du clone sibling observé, le hash de
-`verify.py`, les versions des paquets et les SHA-256 de 20 sources legoCAD
-déterminantes. `bricknet_commit_documented` reste la référence attendue ; si
-aucun sibling n'est disponible, `bricknet_commit_observed` vaut `null` et le
+`verify.py`, les versions des paquets et, dans le runner actuel, les SHA-256 de
+55 fichiers Python/JSON du package legoCAD (hors caches), y compris les modules
+de stabilité, qualité, pentes et formes. Les artefacts anciens conservent leur
+nombre initial de sources. `bricknet_commit_documented` reste la référence
+attendue ; si aucun sibling n'est disponible, `bricknet_commit_observed` vaut `null` et le
 checkout doit être vérifié manuellement. Le commit legoCAD n'est déduit que si
 le package importé appartient bien à ce clone, jamais d'un répertoire courant
 sans rapport.
@@ -418,6 +420,138 @@ Validation de cette version : **655 tests réussis, 2 ignorés**, mypy strict su
 Les 100 lignes, les triplets LDR/MPD/rapports, les compteurs et les hashs des 20
 sources, des tâches et de l'oracle ont été relus dans l'artefact sauvegardé.
 
+## Gabarit train + durcissement — run schéma 3 du 2026-12-24
+
+Commande identique (`--candidates 3 --seed 0 --timeout 120 --allow-aliases`),
+exécutée de 15:50:11 à 15:52:08 UTC avec les mêmes versions épinglées. Le
+manifeste épingle le commit legoCAD
+`b4878650571e347d800aaac8bac809552565a132` avec `legocad_worktree_dirty=true`
+(travaux non commités) et les **55** fichiers Python/JSON du package, hors
+caches. Artefact : `benchmarks/brickbench-model-valid-train.json` ; SHA-256
+`54841466f05dd57f3c781ab017c8b7c2086d02db6ede23baa8b5d9e2cc13cc4e`.
+Les baselines historiques antérieures à ce chantier sont conservées sans
+modification.
+
+| Mesure | Budget + taxonomie | Train + durcissement |
+| --- | ---: | ---: |
+| LDR générés / convertis / vérifiés | 11 / 11 / 11 | 19 / 19 / 19 |
+| **Valides / invalides** | **11 / 0** | **19 / 0** |
+| Non évalués | 89 | 81 |
+| **`valid_rate` principal** | **0,11 (11/100)** | **0,19 (19/100)** |
+| `valid_rate_evaluated`, secondaire | 1,00 (11/11) | 1,00 (19/19) |
+| Moyenne de pièces des valides | 244,090909 | 275,157895 |
+| Statuts génération `ok` / `degraded` / `failed` | 4 / 7 / 89 | 11 / 8 / 81 |
+| VQA / ELO | `null` / `null` | `null` / `null` |
+
+Les **11 anciens valides sont tous conservés**. Huit prompts deviennent
+nouvellement valides : `model-021`, `022`, `024`, `026`, `027`, `028`, `029`
+et `030`. `model-023` et `025`, déjà valides mais mal classés, sont reroutés
+vers `train` et passent de `degraded` à `ok` (5 → 279 pièces pour `023`,
+247 → 279 pour `025`). Exactement dix routages changent, `model-021` à
+`model-030` ; `model-016` reste `unknown` et `model-019` reste `spaceship`.
+Les 81 échecs restants sont explicites : 73 `unknown`, 3 `robot` et 5
+`animal` sans gabarit, tous classés `no_template`.
+
+Les dix prompts de la catégorie `train` sont tous physiquement valides :
+
+| Modèles | Pièces | Statut de génération |
+| --- | ---: | --- |
+| `021`, `023`, `025`, `027`, `028`, `030` | 279 chacun | `ok` |
+| `022`, `026` | 287 chacun | `degraded` |
+| `024` | 256 | `degraded` |
+| `029` | 291 | `ok` |
+
+Pour les 19 livraisons, le gate final, la conversion et l'oracle comptent le
+même nombre de pièces (5 228 au total, toutes dans la limite de 400), et le
+MPD est reproduit géométriquement et octet par octet. La hausse de la moyenne
+de pièces accompagne l'arrivée de dix locomotives ; elle ne mesure ni une
+amélioration esthétique ni une meilleure compréhension du prompt. Le taux
+secondaire de 100 % ne porte que sur les 19 fichiers livrés.
+
+### Contrat et limites du gabarit `train-v1`
+
+- La locomotive seule mesure 24×13×8 voxels ; l'enveloppe maximale avec wagon
+  est 35×13×8. `parameters` décrit cette enveloppe maximale, tandis que
+  `bounds.size` mesure la variante réelle. La finition `tile_cap` peut ajouter
+  une plaque : `max_height` est mesuré sur le modèle compilé.
+- `base`, `boiler`, `cab`, `chimney` et `wheels` sont structurels et ne peuvent
+  pas être désactivés. `face`, `wagon` et `track` sont optionnels. Le wagon est
+  une masse pleine avec attelage, sans cargaison ou personnage déduit ; `face`
+  est un détail peint. **`track` peint des rails sur le châssis et ne crée pas
+  de rails séparés.**
+- Une borne de dimension ne fabrique plus une échelle impossible : à largeur
+  maximale 30, la locomotive réelle de 24 studs est acceptée ; à 20, le
+  candidat reste visible mais est `degraded` sur `max_width`, au lieu de
+  échouer faussement dans le gabarit.
+- Les catégories explicites priment sur les indices ambigus `engine`,
+  `trolley`, `minecart` ou `wagon`. Le générique `engine` exige deux co-indices
+  ferroviaires ; les autres indicateurs contextuels en exigent un. La stratégie
+  legacy utilise la même désambiguïsation pour ne pas transformer un train en
+  maison. Les couleurs sont attribuées par ordre de rôles : un warning précise
+  qu'un `color_present` ne prouve pas leur association au wagon, aux rails ou
+  au visage.
+- `model-022` et `model-026` restent `degraded` pour perte documentée de
+  8 cellules source (`coverage_vs_source=0.995019`). `model-024` reste
+  `degraded` : couleur LDraw 26 non mappée et checks `color_present_26` /
+  `color_present_5` faux. Les features sémantiques non supportées produisent
+  des warnings, jamais de faux checks réussis ; `semantic_score`, VQA et ELO
+  restent non mesurés, y compris lorsque la génération est `ok`.
+
+Validation de cette version : **695 tests réussis**, y compris les deux tests
+d'intégration BrickAgent réels, Ruff global vert et mypy strict sur 14 modules.
+Les 100 lignes, les 19 triplets LDR/MPD/rapports, les comptes recalculés depuis
+`build.py` et les MPD, les 55 hashs de sources et les hashs des baselines
+historiques ont été relus indépendamment.
+
+## Wagon ouvert et rendus — `train-v2` du 2026-12-24
+
+Le run complet, exécuté de 16:10:43 à 16:12:40 UTC avec la même commande et
+les mêmes références, conserve **19 valides / 0 invalide / 81 non évalués**.
+Artefact : `benchmarks/brickbench-model-valid-train-v2.json` ; SHA-256
+`35498320149a452f065990ca90aa16ca81b5d38400947a044b41e222f4ba2aef`.
+Les 100 lignes sont identiques à `train-v1` hors `verify_seconds` ; dans le
+manifeste, seuls les hashes de `shapes.py`, `designs.py` et `render.py` changent.
+L’artefact `train-v1` et son SHA-256 initial sont conservés.
+
+Le prompt personnalisé `un train rouge avec un wagon et un visage sans rails`
+active une option absente des 100 tâches épinglées. Il est donc mesuré
+séparément dans `benchmarks/train-wagon-open-comparison.json` ; SHA-256
+`b21e3fcb42c1823ae68d0714135caf3a04fad85f8991b02f3dccff8daa7fee4e`.
+Les deux LDR ont été convertis puis vérifiés avec le même oracle :
+
+| Mesure | `train-v1`, wagon plein | `train-v2`, wagon ouvert |
+| --- | ---: | ---: |
+| Voxels | 2 086 | 1 862 |
+| Pièces | 368 | 367 |
+| Couverture / cellules supprimées | 1,0 / 0 | 1,0 / 0 |
+| Stabilité / composantes | 0,90 / 1 | 0,90 / 1 |
+| Verdict BrickAgent | valide | valide |
+
+Le wagon v2 a un plancher continu, quatre parois et un intérieur réellement
+vide. Le volume diminue de **224 voxels (−10,738255 %)**, mais le nombre de
+pièces ne diminue que de **un (−0,271739 %)** : le pavage des parois coûte
+presque autant que l’ancien bloc. L’amélioration est donc visuelle et
+structurelle, pas une forte optimisation du nombre de pièces.
+
+### Galerie et rendu des fichiers temporaires
+
+[`docs/GALLERY.md`](GALLERY.md) présente la comparaison et huit vues du train,
+d’une maison, d’une fusée et d’une voiture. La galerie locale
+`renders/legoCAD-gallery/index.html` contient **46 PNG**, les LDR et un manifeste
+de 69 fichiers avec hashes ; six images sont aussi copiées dans `docs/images/`
+et incluses dans le sdist. Les rendus sont des images LeoCAD, pas des
+photographies de constructions physiques ni une mesure sémantique.
+
+Le lanceur Flatpak ajoute maintenant `--filesystem=/tmp` à
+`--filesystem=host`. Sur la version installée, la commande sans cet accès
+supplémentaire refusait les LDR de `/tmp` ; le rendu public de bout en bout depuis
+un `LEGOCAD_HOME` temporaire produit maintenant un PNG 768×768 non vide. Un test
+unitaire verrouille la commande et le workflow réel a été vérifié avec LeoCAD.
+
+Validation finale de cette version : **697 tests réussis**, Ruff global vert et
+mypy strict sur 14 modules. Les artefacts, la galerie et le paquet reconstruit
+sont vérifiés séparément ; ces contrôles ne mesurent pas la fidélité sémantique.
+
 ## Sécurité et reproductibilité
 
 - La génération appelle la vraie CLI dans un `LEGOCAD_HOME` isolé, sans LLM et
@@ -434,10 +568,13 @@ sources, des tâches et de l'oracle ont été relus dans l'artefact sauvegardé.
 - Les écritures JSON sont atomiques et les résultats sont conservés après
   chaque tâche. Une erreur externe isole la tâche au lieu de faire perdre le
   run ; elle reste dans `results.json`.
-- Le manifeste schéma 3 enregistre les hashs des tâches, de l'oracle et de 20
-  sources legoCAD, les commits/états dirty disponibles, les versions et options
-  nécessaires pour rejouer. PyBullet et les dépendances numériques pouvant
-  varier selon la plateforme, conserver le venv et le manifeste avec une baseline.
+- Le manifeste schéma 3 enregistre les hashs des tâches, de l'oracle et, dans
+  le runner actuel, des 55 fichiers Python/JSON du package legoCAD hors caches,
+  les commits/états dirty disponibles, les versions et options nécessaires pour
+  rejouer. La liste est dérivée du package plutôt que maintenue manuellement,
+  afin qu'un module déterminant ne soit pas omis. PyBullet et les dépendances
+  numériques pouvant varier selon la plateforme, conserver le venv et le
+  manifeste avec une baseline.
 - Ce dispositif n'est pas une sandbox multi-utilisateurs. Les répertoires de
   sortie doivent rester privés et le code amont tiers doit être évalué avant
   exécution.

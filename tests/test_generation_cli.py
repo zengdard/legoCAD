@@ -357,3 +357,9 @@ def test_brickify_options_sont_validees_avant_le_mode_native(tmp_path):
         make_model.run(options, brickify_options=object())
     with pytest.raises(ValueError, match="incompatible avec ldr_native"):
         make_model.run(options, brickify_options=brickify.BrickifyOptions())
+
+
+def test_grid_from_args_refuse_explicitement_width_sur_un_train_fixe():
+    options = GenerateOptions(shape="train", width=20)
+    with pytest.raises(ValueError, match="--width non supporté.*train"):
+        make_model._grid_from_args(options)

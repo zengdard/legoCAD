@@ -14,7 +14,7 @@ comme JSON invalide.
     python3 tools/text_to_voxel.py "une fusée" --no-llm     # heuristique locale
 
 Sans clé API, un classifieur de mots-clés choisit une forme de démonstration
-(maison, fusée, canard, voiture, arbre) : le pipeline reste utilisable hors
+(maison, fusée, canard, voiture, train, arbre) : le pipeline reste utilisable hors
 ligne, et l'utilisateur peut toujours fournir un .vox.json.
 """
 from __future__ import annotations
@@ -32,6 +32,7 @@ from legocad.paths import MODELS_DIR, PROJECT, subprocess_env
 
 from legocad import shapes
 from legocad import dsl
+from legocad.brief import Brief
 from legocad.config import MAX_PROMPT_CHARS, RUNNER_TIMEOUT_S
 from legocad.security import (
     job_tempdir, resolve_inside, safe_name, slugify_name, write_json,
@@ -259,6 +260,10 @@ def run_spec(spec: dict, name: str = "model") -> dict:
 
 def heuristic(prompt: str) -> VoxelGrid:
     """Repli hors ligne : mots-clés → forme de démonstration."""
+    # Partager la désambiguïsation du brief évite notamment qu'un train tombe
+    # dans le repli historique ``house`` de la stratégie legacy.
+    if Brief.from_prompt(prompt).category == "train":
+        return shapes.make("train")
     p = prompt.lower()
     table = [
         (("vaisseau", "spaceship", "classic space", "navette"), "spaceship"),

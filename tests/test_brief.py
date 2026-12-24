@@ -23,6 +23,8 @@ from legocad.brief import Brief, CATEGORIES
         ("a spaceship", "spaceship"),
         ("une voiture bleue", "car"),
         ("un bus jaune", "car"),
+        ("un train rouge", "train"),
+        ("une locomotive bleue", "train"),
         ("un sapin vert", "tree"),
         ("un robot gris", "robot"),
         ("un canard jaune", "animal"),
@@ -35,6 +37,29 @@ from legocad.brief import Brief, CATEGORIES
     ],
 )
 def test_categories_et_alias(prompt, category):
+    assert Brief.from_prompt(prompt).category == category
+
+
+@pytest.mark.parametrize(
+    ("prompt", "category"),
+    [
+        ("an engine with a chimney and a wagon", "train"),
+        ("an engine with a chimney", "unknown"),
+        ("a drag racer with tiny front wheels and an exposed engine", "unknown"),
+        ("a trolley on a railway track", "train"),
+        ("a supermarket trolley with four wheels", "unknown"),
+        ("a delivery spaceship around its rear engine", "spaceship"),
+        ("un diesel engine pour une maison", "house"),
+        ("un minecart dans un chateau", "castle"),
+        ("trolley robot on a track", "robot"),
+        ("engine-powered robot with a chimney and a wagon", "robot"),
+        ("un wagon bleu avec des rails", "train"),
+        ("un engine avec une cheminée et un wagon", "train"),
+        ("un chemin de fer rouge", "train"),
+    ],
+)
+def test_train_desambiguise_les_mots_ambigus(prompt, category):
+    """Un indice contextuel ne reroute pas une catégorie explicite."""
     assert Brief.from_prompt(prompt).category == category
 
 
@@ -277,6 +302,6 @@ def test_validation_des_valeurs():
 
 def test_categories_publiees_couvrent_le_contrat():
     assert CATEGORIES == {
-        "house", "castle", "rocket", "spaceship", "car", "tree", "robot",
+        "house", "castle", "rocket", "spaceship", "car", "train", "tree", "robot",
         "animal", "diorama", "brick", "unknown",
     }

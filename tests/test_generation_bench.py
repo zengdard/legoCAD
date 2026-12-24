@@ -1,14 +1,35 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
 
-from legocad import generation_bench
+from legocad import designs, generation_bench
 from legocad.voxel import VoxelGrid
 
 
 ROOT = Path(__file__).resolve().parent.parent
+_TEMPLATE_LIST_PROSE = re.compile(r"gabarits disponibles : [^.]*\.")
+
+
+def _normalize_template_list_prose(value):
+    """Ignore seulement la liste de catalogue dans les phrases de diagnostic.
+
+    L'artefact historique reste intact lors de l'ajout d'une catégorie. La
+    liste courante est vérifiée séparément et toutes les autres valeurs, y
+    compris les mesures et le reste des messages, demeurent comparées à
+    l'identique.
+    """
+    normalized = json.loads(json.dumps(value))
+    if isinstance(normalized, dict):
+        return {key: _normalize_template_list_prose(item)
+                for key, item in normalized.items()}
+    if isinstance(normalized, list):
+        return [_normalize_template_list_prose(item) for item in normalized]
+    if isinstance(normalized, str):
+        return _TEMPLATE_LIST_PROSE.sub("gabarits disponibles : <catalogue>.", normalized)
+    return normalized
 
 
 def test_legacy_classifier_documente_son_biais():
@@ -97,8 +118,12 @@ def test_rejeu_hybrid_offline_reproduit_la_reference_versionnee():
     replay = generation_bench.run_hybrid_offline_suite(
         ROOT / "tests/prompts.jsonl", candidates=3
     )
-    normalized = json.loads(json.dumps(replay["results"]))
-    assert normalized == data["results"]
+    # Seule la liste de gabarits dans les phrases change avec le catalogue ;
+    # elle est vérifiée exactement dans le test suivant. Tout le reste, y
+    # compris les mesures et les autres messages, reste comparé à l'identique.
+    normalized = _normalize_template_list_prose(replay["results"])
+    expected = _normalize_template_list_prose(data["results"])
+    assert normalized == expected
     for key in (
         "summary", "supported_summary", "strict_summary",
         "strict_supported_summary", "natural_strict_summary",
@@ -107,6 +132,19 @@ def test_rejeu_hybrid_offline_reproduit_la_reference_versionnee():
     ):
         assert replay[key] == data[key], key
     assert replay["manifest"]["catalog_sha256"] == data["manifest"]["catalog_sha256"]
+
+
+def test_erreur_sans_gabarit_liste_le_catalogue_reel():
+    rows = generation_bench.load_suite(ROOT / "tests/prompts.jsonl")
+    row = next(item for item in rows if item["id"] == "robot-01")
+    result = generation_bench.evaluate_hybrid_offline(row, candidates=3)
+
+    error = result["candidates"][0]["error"]
+    match = re.search(r"gabarits disponibles : ([^.]+)\.", error)
+    assert match is not None
+    listed = set(match.group(1).split(", "))
+    assert listed == set(designs.DESIGN_CATEGORIES)
+    assert "train" in listed
 
 
 def test_hybrid_offline_separe_mesures_comparables_et_strictes():

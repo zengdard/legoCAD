@@ -3,9 +3,10 @@
 Les trois gabarits pilotes de ce module sont des *ossatures*, pas des
 volumes pleins auxquels on ajouterait une coque à la fin.  Les murs, les planchers
 et les anneaux sont construits directement dans la grille ; les ouvertures
-sont donc de vrais trous dans la géométrie.  Les autres catégories sont des
-adaptateurs explicites vers :mod:`legocad.shapes` et portent la version
-``legacy-v2`` dans leurs métadonnées.
+sont donc de vrais trous dans la géométrie. Les catégories historiques sont des
+adaptateurs explicites vers :mod:`legocad.shapes` et portent ``legacy-v2``.
+``train`` utilise aussi :mod:`legocad.shapes`, mais avec une enveloppe fixe,
+des options explicites et la version ``train-v2``.
 
 API publique
 ------------
@@ -73,6 +74,7 @@ LBLUE, LIME = "43", "27"
 
 PILOT_VERSION = "shell-v1"
 LEGACY_VERSION = "legacy-v2"
+TRAIN_VERSION = "train-v2"
 
 _DEFAULT_PALETTES: dict[str, dict[str, str]] = {
     "house": {
@@ -92,6 +94,10 @@ _DEFAULT_PALETTES: dict[str, dict[str, str]] = {
         "glass": LBLUE,
     },
     "car": {"body": RED, "glass": LBLUE},
+    "train": {
+        "body": RED, "trim": YELLOW, "glass": LBLUE, "wheel": DGRAY,
+        "face": WHITE, "wagon": BLUE, "track": DGRAY,
+    },
     "tree": {"foliage": DARKGREEN, "trunk": BROWN},
     "spaceship": {"body": LGRAY, "wing": BLUE, "canopy": "46", "accent": BLACK},
     "diorama": {},
@@ -107,6 +113,13 @@ _DEFAULT_FEATURES: dict[str, tuple[str, ...]] = {
     "castle": ("gate", "arrow_slits", "crenellations", "keep", "well", "banners"),
     "rocket": ("nose", "fins", "hublot", "internal", "base"),
     "car": (), "tree": (), "spaceship": (), "diorama": (), "brick": (), "duck": (),
+    "train": ("base", "boiler", "cab", "chimney", "wheels", "track"),
+}
+
+# Features ajoutables ou retirables sans toucher à la structure porteuse.
+# Les défauts et le périmètre supporté restent distingués dans le catalogue.
+_OPTIONAL_FEATURES: dict[str, frozenset[str]] = {
+    "train": frozenset({"face", "wagon", "track"}),
 }
 
 _DEFAULT_DIMENSIONS: dict[str, dict[str, int]] = {
@@ -116,6 +129,8 @@ _DEFAULT_DIMENSIONS: dict[str, dict[str, int]] = {
     "castle": {"width": 32, "height": 52, "depth": 32},
     "rocket": {"width": 11, "height": 27, "depth": 11},
     "car": {"width": 18, "height": 12, "depth": 8},
+    # Enveloppe maximale : 24×13×8 seul, 35×13×8 avec wagon.
+    "train": {"width": 35, "height": 13, "depth": 8},
     "tree": {"width": 13, "height": 22, "depth": 13},
     "spaceship": {"width": 22, "height": 15, "depth": 22},
     "diorama": {"width": 32, "height": 21, "depth": 32},
@@ -127,14 +142,19 @@ _DEFAULT_DIMENSIONS: dict[str, dict[str, int]] = {
 # et consultation des valeurs par défaut fonctionnent sans adaptateur.
 DESIGN_CATEGORIES: dict[str, dict[str, Any]] = {
     category: {
-        "template_version": PILOT_VERSION if category in {"house", "castle", "rocket"}
-        else LEGACY_VERSION,
+        "template_version": (
+            PILOT_VERSION if category in {"house", "castle", "rocket"}
+            else TRAIN_VERSION if category == "train" else LEGACY_VERSION
+        ),
         "defaults": dict(_DEFAULT_DIMENSIONS[category]),
         "features": tuple(_DEFAULT_FEATURES[category]),
         "palette": dict(_DEFAULT_PALETTES[category]),
     }
     for category in _DEFAULT_DIMENSIONS
 }
+DESIGN_CATEGORIES["train"]["supported_features"] = tuple(sorted(
+    set(_DEFAULT_FEATURES["train"]) | _OPTIONAL_FEATURES["train"]
+))
 
 _PILOTS = frozenset({"house", "castle", "rocket"})
 _LEGACY = frozenset({"car", "tree", "spaceship", "diorama", "brick", "duck"})
@@ -146,6 +166,7 @@ _STRUCTURAL_FEATURES = {
     "house": frozenset(),
     "castle": frozenset(),
     "rocket": frozenset({"nose", "base"}),
+    "train": frozenset({"base", "boiler", "cab", "chimney", "wheels"}),
 }
 _DIMENSION_NAMES = ("width", "height", "depth")
 
@@ -231,7 +252,9 @@ def _feature_names(category: str, features: Iterable[str] | str | None) -> list[
             requested = list(features)
         except TypeError as exc:
             raise _error("features doit être un itérable de noms") from exc
-    known = set(_DEFAULT_FEATURES[category])
+    known = set(_DEFAULT_FEATURES[category]) | _OPTIONAL_FEATURES.get(
+        category, frozenset()
+    )
     # Les adaptations legacy n'ont pas de détails supplémentaires inventés.
     if category in _LEGACY and requested:
         raise _error(f"la catégorie legacy {category!r} n'a pas de features paramétriques")
@@ -836,6 +859,24 @@ def _rocket(parameters: dict[str, int], pal: dict[str, str],
     return g
 
 
+def _train(parameters: dict[str, int], pal: dict[str, str],
+           features: list[str], seed: int) -> VoxelGrid:
+    """Locomotive à enveloppe fixe, avec options géométriques explicites."""
+    del seed  # la géométrie est déterministe ; la graine reste dans metadata
+    defaults = _DEFAULT_DIMENSIONS["train"]
+    if parameters != defaults:
+        raise _error(
+            f"train expose une enveloppe maximale fixe {defaults}, pas des "
+            f"dimensions ajustables ; paramètres reçus {parameters}"
+        )
+    optional = set(features) & _OPTIONAL_FEATURES["train"]
+    return shapes.train(
+        body=pal["body"], trim=pal["trim"], glass=pal["glass"],
+        wheel=pal["wheel"], face=pal["face"], wagon=pal["wagon"],
+        track=pal["track"], features=tuple(sorted(optional)),
+    )
+
+
 def _legacy(category: str, parameters: dict[str, int], pal: dict[str, str],
             features: list[str], seed: int) -> VoxelGrid:
     """Adapte les anciennes formes sans leur faire perdre leur identité.
@@ -898,6 +939,8 @@ def make_design(category: str, *, width: int | None = None,
     Les catégories pilotes sont ``house``, ``castle`` et ``rocket``.  Les
     catégories ``car``, ``tree``, ``spaceship``, ``diorama``, ``brick`` et
     ``duck`` délèguent aux formes historiques et portent ``legacy-v2``.
+    ``train`` a une enveloppe fixe, une cheminée structurelle et des options
+    ``face``, ``wagon`` et ``track`` ; sa version de gabarit est ``train-v2``.
     """
     if not isinstance(category, str) or category not in DESIGN_CATEGORIES:
         raise _error(f"catégorie inconnue {category!r}; disponibles: "
@@ -916,20 +959,34 @@ def make_design(category: str, *, width: int | None = None,
         grid = _castle(parameters, pal, feature_set, seed)
     elif category == "rocket":
         grid = _rocket(parameters, pal, feature_set, seed)
+    elif category == "train":
+        grid = _train(parameters, pal, feature_list, seed)
     else:
         grid = _legacy(category, parameters, pal, feature_list, seed)
     grid = _check_grid(grid, category, parameters)
-    if category in _PILOTS:
+    if category in _PILOTS or category == "train":
         _validate_pilot(grid, category, parameters, pal, feature_list, seed)
     metadata: dict[str, Any] = {
         "category": category,
-        "template_version": (PILOT_VERSION if category in _PILOTS else LEGACY_VERSION),
+        "template_version": (
+            PILOT_VERSION if category in _PILOTS
+            else TRAIN_VERSION if category == "train" else LEGACY_VERSION
+        ),
         "seed": seed,
         "parameters": dict(parameters),
         "features": feature_list,
         "palette": dict(pal),
         "bounds": {"size": tuple(grid.size()), "voxels": grid.count()},
     }
+    if category == "train":
+        metadata["feature_notes"] = {
+            "track": "rails peints sur le châssis, pas de rails séparés",
+            "face": "détails peints sur la chaudière, pas un personnage complet",
+            "wagon": "plancher et parois ouverts avec attelage ; cargaison et personnages non déduits",
+            "envelope": "enveloppe maximale avec wagon ; la locomotive seule est plus compacte",
+            "parameters": "catalogue = enveloppe maximale ; bounds.size = variante réelle",
+            "tile_cap": "la finition peut ajouter une plaque ; max_height est mesuré sur le modèle compilé",
+        }
     return grid, metadata
 
 

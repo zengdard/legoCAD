@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from legocad import text_to_voxel
+from legocad import shapes, text_to_voxel
 
 
 def spec():
@@ -107,3 +107,12 @@ def test_offline_fallback_can_be_forbidden():
 def test_generation_options_are_validated(options):
     with pytest.raises(ValueError):
         text_to_voxel.generate("une maison", use_llm=False, verbose=False, **options)
+
+
+@pytest.mark.parametrize("prompt", ["un train rouge", "une locomotive", "un chemin de fer"])
+def test_offline_heuristic_ne_replie_pas_un_train_sur_une_maison(prompt):
+    grid, meta = text_to_voxel.generate(prompt, use_llm=False, verbose=False)
+
+    assert meta["mode"] == "heuristique"
+    assert grid.to_dict() == shapes.train().to_dict()
+    assert grid.to_dict() != shapes.house().to_dict()

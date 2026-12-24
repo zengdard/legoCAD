@@ -17,6 +17,7 @@ que de demander au modèle de placer des briques une par une.
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from pathlib import Path
 
 from legocad.voxel import VoxelGrid, nearest_color
@@ -234,6 +235,87 @@ def car(body: str = RED, glass: str = LBLUE) -> VoxelGrid:
     for x in (5, 10):
         g.box(x, 11, 2, 1, 1, 4, DGRAY)
     return g.normalize()
+
+
+def train(
+    body: str = RED,
+    trim: str = YELLOW,
+    glass: str = LBLUE,
+    wheel: str = DGRAY,
+    face: str = WHITE,
+    wagon: str = BLUE,
+    track: str = DGRAY,
+    features: Iterable[str] = ("track",),
+) -> VoxelGrid:
+    """Locomotive compacte, avec détails optionnels explicitement sélectionnés.
+
+    La chaudière, la cabine, le châssis, les roues et la cheminée font toujours
+    partie du volume. ``face``, ``wagon`` et ``track`` sont optionnels.
+    Le wagon est ouvert : son plancher continu et ses parois sont reliés par un
+    attelage porté depuis le sol. ``track`` est seulement une **peinture de
+    rails sur le châssis** : aucun rail isolé n'est ajouté. Ces choix privilégient
+    la constructibilité, pas une reproduction sémantique complète du prompt.
+    """
+    selected = set(features)
+    optional = {"face", "wagon", "track"}
+    unknown = sorted(selected - optional)
+    if unknown:
+        raise ValueError(f"features train inconnues : {', '.join(unknown)}")
+
+    grid = VoxelGrid()
+    grid.box(0, 0, 0, 24, 4, 8, body)       # châssis continu
+    grid.box(0, 4, 1, 14, 3, 6, body)       # chaudière
+    grid.box(15, 4, 0, 9, 6, 8, body)       # cabine
+    grid.box(16, 10, 0, 8, 1, 8, trim)      # toit
+    grid.box(3, 7, 2, 3, 5, 4, trim)        # conduit relié à la chaudière
+    grid.box(2, 12, 1, 5, 1, 6, trim)       # chapeau
+    for x in (4, 9):
+        grid.paint_box(x, 4, 1, 1, 3, 6, trim)
+    grid.paint_box(0, 2, 0, 1, 2, 8, wheel)
+    grid.paint_box(17, 7, 0, 5, 3, 1, glass)
+    grid.paint_box(17, 7, 7, 5, 3, 1, glass)
+    grid.paint_box(23, 7, 1, 1, 3, 6, glass)
+
+    if "track" in selected:
+        # Détail peint sur le châssis, jamais des rails isolés.
+        grid.paint_box(0, 0, 0, 24, 1, 1, LGRAY)
+        grid.paint_box(0, 0, 7, 24, 1, 1, LGRAY)
+        for x in (1, 5, 9, 13, 17, 21):
+            grid.paint_box(x, 0, 0, 1, 1, 8, track)
+    for x in (2, 7, 16, 20):
+        for z in (0, 7):
+            grid.paint_box(x, 0, z, 3, 3, 1, BLACK)
+            grid.paint_box(x + 1, 1, z, 1, 1, 1, LGRAY)
+
+    if "face" in selected:
+        for z in (2, 5):
+            grid.cells[(0, 6, z)] = face
+            grid.cells[(0, 5, z)] = BLACK
+        for z in (2, 3, 4, 5):
+            grid.cells[(0, 4, z)] = BLACK
+        grid.cells[(0, 5, 3)] = face
+        grid.cells[(0, 5, 4)] = face
+
+    if "wagon" in selected:
+        # Attelage plein sur toute la largeur : il relie cabine, plancher et
+        # paroi sans laisser de flanc isolé.
+        grid.box(23, 0, 0, 3, 4, 8, trim)
+        # Plancher continu et quatre parois : l'intérieur reste réellement vide.
+        grid.box(25, 0, 0, 10, 2, 8, wagon)
+        grid.box(25, 2, 0, 10, 2, 1, wagon)
+        grid.box(25, 2, 7, 10, 2, 1, wagon)
+        grid.box(25, 2, 1, 1, 2, 6, wagon)
+        grid.box(34, 2, 1, 1, 2, 6, wagon)
+        # Liseré peint sur le sommet des parois, jamais une charge pleine.
+        grid.paint_box(25, 3, 0, 10, 1, 1, trim)
+        grid.paint_box(25, 3, 7, 10, 1, 1, trim)
+        grid.paint_box(25, 3, 1, 1, 1, 6, trim)
+        grid.paint_box(34, 3, 1, 1, 1, 6, trim)
+        for x in (26, 31):
+            for z in (0, 7):
+                grid.paint_box(x, 0, z, 2, 3, 1, BLACK)
+                grid.paint_box(x, 1, z, 1, 1, 1, LGRAY)
+    return grid.normalize()
 
 
 def tree(trunk_h: int = 10, foliage_r: float = 6.0) -> VoxelGrid:
@@ -640,6 +722,7 @@ SHAPES = {
     "rocket": rocket,
     "duck": duck,
     "car": car,
+    "train": train,
     "tree": tree,
     "brick": brick,
     "castle": castle,
@@ -648,6 +731,32 @@ SHAPES = {
     "spaceship": spaceship,
     "mosaic": mosaic,
 }
+
+_WIDTH_PARAMETERS = {
+    "house": "width",
+    "rocket": "height",
+    "brick": "width",
+    "castle": "size",
+    "diorama": "size",
+    "mosaic": "max_width",
+}
+
+
+def width_kwargs(name: str, width: int | None) -> dict[str, int]:
+    """Traduit ``--width`` sans inventer un paramètre aux formes fixes."""
+    if name not in SHAPES:
+        raise ValueError(f"forme inconnue {name!r}")
+    if width is None:
+        return {}
+    if isinstance(width, bool) or not isinstance(width, int) or width < 1:
+        raise ValueError("width doit être un entier strictement positif")
+    parameter = _WIDTH_PARAMETERS.get(name)
+    if parameter is None:
+        supported = ", ".join(sorted(_WIDTH_PARAMETERS))
+        raise ValueError(
+            f"--width non supporté pour {name!r} ; formes ajustables : {supported}"
+        )
+    return {parameter: width}
 
 
 def make(name: str, **kwargs) -> VoxelGrid:
@@ -660,7 +769,7 @@ def make(name: str, **kwargs) -> VoxelGrid:
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="formes de démonstration → voxels")
-    ap.add_argument("shape", nargs="?", help="house|rocket|duck|car|tree|brick|mosaic")
+    ap.add_argument("shape", nargs="?", help="house|rocket|duck|car|train|tree|brick|mosaic")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--image", help="image source pour la mosaïque")
     ap.add_argument("--out", default=None)
@@ -669,16 +778,11 @@ def main():
     if args.list or not args.shape:
         print("\n".join(sorted(SHAPES)))
         return
-    kwargs = {}
+    kwargs: dict[str, object] = width_kwargs(args.shape, args.width)
     if args.shape == "mosaic":
         if not args.image:
             raise SystemExit("mosaic nécessite --image")
         kwargs["image"] = args.image
-        if args.width:
-            kwargs["max_width"] = args.width
-    elif args.width:
-        key = "width" if args.shape in ("house", "brick") else "height"
-        kwargs[key] = args.width
     grid = make(args.shape, **kwargs)
     out = Path(args.out) if args.out else MODELS_DIR / f"{args.shape}.vox.json"
     grid.save(out)

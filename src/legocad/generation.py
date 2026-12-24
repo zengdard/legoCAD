@@ -22,8 +22,10 @@ Règles d'allocation des candidats
 
 Mapping des catégories (documenté, jamais de repli silencieux sur ``house``)
 ------------------------------------------------------------------------------
-``house``, ``castle``, ``rocket``, ``car``, ``tree``, ``spaceship``,
+``house``, ``castle``, ``rocket``, ``car``, ``train``, ``tree``, ``spaceship``,
 ``diorama`` et ``brick`` mappent directement sur le gabarit du même nom.
+``train`` a une enveloppe fixe et des options explicites ; ``track`` y est une
+peinture de rails sur le châssis, pas une promesse de rails séparés.
 ``animal`` avec un mot-clé canard/duck/oiseau/bird mappe sur ``duck`` ;
 ``animal`` générique, ``robot`` et ``unknown`` n'ont PAS de gabarit : échec
 explicite hors ligne, ou génération LLM uniquement avec warning en hybride.
@@ -97,11 +99,13 @@ MAX_COMPILE_ATTEMPTS = 4  # reprise bornée de la symétrie sur le modèle compi
 
 # Catégories de brief qui mappent directement sur un gabarit du même nom.
 _DIRECT_TEMPLATE_CATEGORIES = frozenset(
-    {"house", "castle", "rocket", "car", "tree", "spaceship", "diorama", "brick"}
+    {"house", "castle", "rocket", "car", "train", "tree", "spaceship", "diorama", "brick"}
 )
 # Ces adaptateurs historiques refusent au moins une dimension mise à l'échelle.
 # Une seule variante honnête vaut mieux que des échecs dupliqués artificiels.
-_SINGLE_SCALE_TEMPLATES = frozenset({"car", "spaceship", "duck", "brick", "diorama"})
+_SINGLE_SCALE_TEMPLATES = frozenset(
+    {"car", "train", "spaceship", "duck", "brick", "diorama"}
+)
 # Seul proxy documenté pour la catégorie « animal ».
 _DUCK_KEYWORDS = ("canard", "canards", "duck", "ducks", "oiseau", "oiseaux",
                   "bird", "birds")
@@ -114,6 +118,7 @@ _PALETTE_ROLE_ORDER: dict[str, tuple[str, ...]] = {
     "castle": ("wall", "trim", "banner", "accent", "base"),
     "rocket": ("body", "nose", "fin", "accent"),
     "car": ("body", "glass"),
+    "train": ("body", "trim", "glass", "wheel", "face"),
     "tree": ("foliage", "trunk"),
     "spaceship": ("body", "wing", "canopy", "accent"),
     "diorama": (),
@@ -149,6 +154,14 @@ _FEATURE_ALIASES: dict[str, str] = {
     "hublot": "hublot", "hublots": "hublot",
     "interieur": "internal", "internal": "internal",
     "socle": "base", "base": "base",
+    # train
+    "roue": "wheels", "roues": "wheels", "wheel": "wheels", "wheels": "wheels",
+    "cabine": "cab", "cab": "cab",
+    "chaudiere": "boiler", "boiler": "boiler",
+    "rail": "track", "rails": "track", "track": "track",
+    "railway": "track", "railroad": "track",
+    "wagon": "wagon", "wagons": "wagon", "caboose": "wagon",
+    "face": "face", "visage": "face",
 }
 
 _REPORT_SUMMARY_KEYS = (
@@ -214,9 +227,13 @@ def _template_dimensions(
     Quand ``tile_cap`` est actif, une plaque de hauteur est réservée pour la
     finition : la hauteur source visible ne doit pas déjà consommer tout le
     budget. Les adaptateurs à dimensions fixes refusent explicitement un
-    ajustement qu'ils ne peuvent pas honorer.
+    ajustement qu'ils ne peuvent pas honorer. À l'échelle 1, ``train`` conserve
+    son enveloppe même sous une borne : le module de critique mesure la contrainte sur la
+    grille réelle et sur le modèle compilé, sans inventer une échelle impossible.
     """
     defaults = designs.DESIGN_CATEGORIES[category]["defaults"]
+    if category == "train" and scale == 1.0:
+        return dict(defaults)
     dimensions: dict[str, int] = {}
     for name, field_name in (
         ("width", "max_width"), ("height", "max_height"), ("depth", "max_depth"),
@@ -262,8 +279,9 @@ def _template_features(brief: Brief, category: str) -> tuple[tuple[str, ...], li
     retirent le détail correspondant (alias ``no_`` si la sélection finale
     est vide).
     """
-    defaults = tuple(designs.DESIGN_CATEGORIES[category]["features"])
-    supported = set(defaults)
+    catalog = designs.DESIGN_CATEGORIES[category]
+    defaults = tuple(catalog["features"])
+    supported = set(catalog.get("supported_features", defaults))
     warnings: list[str] = []
     required: set[str] = set()
     forbidden: set[str] = set()
@@ -823,6 +841,12 @@ def _template_candidate(
         )
         palette, unmapped = _palette_from_brief(brief, design_category)
         features, feature_warnings = _template_features(brief, design_category)
+        if design_category == "train" and brief.colors:
+            metadata["warnings"].append(
+                "palette train attribuée par ordre de rôles, pas par objet nommé : "
+                "un check color_present ne prouve pas la couleur du wagon, des "
+                "rails ou du visage"
+            )
         for color in unmapped:
             metadata["warnings"].append(
                 f"couleur LDraw {color} non mappée sur un rôle de palette du "

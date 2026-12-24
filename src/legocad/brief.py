@@ -22,6 +22,7 @@ CATEGORIES = frozenset(
         "rocket",
         "spaceship",
         "car",
+        "train",
         "tree",
         "robot",
         "animal",
@@ -79,6 +80,10 @@ _CATEGORY_ALIASES: dict[str, tuple[str, ...]] = {
         "camion",
         "truck",
         "bus",
+    ),
+    "train": (
+        "train", "trains", "locomotive", "locomotives", "railway", "railroad",
+        "caboose", "chemin de fer", "tramway", "tram", "metro", "tgv",
     ),
     "tree": (
         "arbre", "arbres", "sapin", "sapins", "tree", "trees", "pine", "chene",
@@ -175,6 +180,51 @@ def _bounded_prompt(prompt: str) -> str:
     return prompt[: config.MAX_PROMPT_CHARS].rstrip()
 
 
+# Les indicateurs contextuels ne sont jamais suffisants seuls : un moteur de
+# générateur, un chariot de supermarché ou un minecart de jeu de construction
+# ne doivent pas devenir un train. Surtout, une catégorie explicite ailleurs
+# dans le prompt (« robot », « château », « maison ») prévaut sur ces indices.
+_TRAIN_ENGINE_CONTEXTS = (
+    "wagon", "wagons", "chimney", "cheminee", "boiler", "chaudiere",
+    "railway", "railroad", "track", "rails", "rail", "caboose", "minecart",
+    "cab", "cabine", "chemin de fer", "tramway", "tram", "metro", "tgv",
+)
+_TRAIN_TROLLEY_CONTEXTS = (
+    "railway", "railroad", "track", "rails", "rail", "chemin de fer",
+)
+
+
+def _contexts(text: str, excluded: frozenset[str] = frozenset()) -> set[str]:
+    return {
+        alias for alias in _TRAIN_ENGINE_CONTEXTS
+        if alias not in excluded and re.search(_alias_pattern(alias), text)
+    }
+
+
+def _contextual_train(text: str) -> bool:
+    """Reconnaît le train sans laisser un mot ambigu écraser une catégorie."""
+    for alias in ("steam engine", "diesel engine"):
+        if re.search(_alias_pattern(alias), text) and _contexts(text):
+            return True
+    if re.search(_alias_pattern("minecart"), text) and _contexts(
+        text, frozenset({"minecart"})
+    ):
+        return True
+    if any(
+        re.search(_alias_pattern(alias), text) for alias in ("wagon", "wagons")
+    ) and _contexts(text, frozenset({"wagon", "wagons"})):
+        # Le wagon ne compte pas sa propre occurrence comme indice rail.
+        return True
+    if re.search(_alias_pattern("engine"), text) and len(_contexts(text)) >= 2:
+        return True
+    if re.search(_alias_pattern("trolley"), text) and any(
+        re.search(_alias_pattern(alias), text)
+        for alias in _TRAIN_TROLLEY_CONTEXTS
+    ):
+        return True
+    return False
+
+
 def _category(text: str) -> str:
     matches: list[tuple[int, int, int, str]] = []
     priority = {name: index for index, name in enumerate(_CATEGORY_ALIASES)}
@@ -182,11 +232,12 @@ def _category(text: str) -> str:
         for alias in aliases:
             for match in re.finditer(_alias_pattern(alias), text):
                 matches.append((match.start(), match.end(), priority[category], category))
-    if not matches:
-        return "unknown"
-    # Position d'abord, alias le plus long ensuite, puis ordre de déclaration.
-    matches.sort(key=lambda item: (item[0], -(item[1] - item[0]), item[2]))
-    return matches[0][3]
+    if matches:
+        # Position d'abord, alias le plus long ensuite, puis ordre de déclaration.
+        # Les matches contextuels ci-dessous ne court-circuitent pas ce choix.
+        matches.sort(key=lambda item: (item[0], -(item[1] - item[0]), item[2]))
+        return matches[0][3]
+    return "train" if _contextual_train(text) else "unknown"
 
 
 def _color_matches(text: str) -> list[tuple[int, int, str]]:

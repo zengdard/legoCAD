@@ -1,0 +1,648 @@
+{
+  "prompt": "un train rouge avec un wagon et un visage sans rails",
+  "cases": {
+    "v1": {
+      "ldr_sha256": "20b6f2902d87b0a81dceded9fdd3775b84406e26b541cc383731cc68ad951156",
+      "template_version": "train-v1",
+      "features": [
+        "base",
+        "boiler",
+        "cab",
+        "chimney",
+        "face",
+        "wagon",
+        "wheels"
+      ],
+      "bounds": {
+        "size": [
+          35,
+          13,
+          8
+        ],
+        "voxels": 2086
+      },
+      "generation_status": "ok",
+      "report_summary": {
+        "status": "OK",
+        "pieces": 368,
+        "coverage": 1.0,
+        "gap_count": 0,
+        "removed_cells": 0,
+        "source_voxel_count": 2086,
+        "source_covered_count": 2086,
+        "source_gap_count": 0,
+        "islands": 1,
+        "min_stability": 0.9,
+        "build_error_count": 0,
+        "tipping_joint_count": 0,
+        "slopes": 14,
+        "slopes_skipped_symmetry": 0,
+        "symmetry_x_requested": false,
+        "symmetry_clean_skipped": false,
+        "compile_source_voxels": 2086,
+        "retry_dropped_voxels": 0,
+        "retained_source_voxels": 2086,
+        "coverage_vs_source": 1.0,
+        "source_loss": false,
+        "tile_cap_count": 280
+      },
+      "physical_gate": {
+        "measured": true,
+        "physical_measured": false,
+        "parts_measured": true,
+        "parts": 368,
+        "ok": true,
+        "status": "valid",
+        "max_pieces": 400,
+        "max_components": 1,
+        "collisions": null,
+        "connected_components": null,
+        "errors": []
+      },
+      "conversion": {
+        "status": "ok",
+        "input_sha256": "20b6f2902d87b0a81dceded9fdd3775b84406e26b541cc383731cc68ad951156",
+        "build_sha256": "9866bde0a5aab3335251778b28f9925f971ba4c330eb8650d89a54224a9e59a2",
+        "mpd_sha256": "53e82751acc8efc38bee9d723d5b92f53c997fd4a89762f59f96bb704adfc3bd",
+        "mpd_placements_verified": true,
+        "parts": 368,
+        "skipped": 0,
+        "aliases": [
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          }
+        ],
+        "allow_aliases": true,
+        "brickagent_version": "0.1.0",
+        "coordinates": "LDraw natives préservées : positions LDU et matrices row-major"
+      },
+      "verification": {
+        "brickbench_valid": true,
+        "parts": 368,
+        "distinct_parts": 32,
+        "connected_components": 1,
+        "mpd_geometry_reproduced": true,
+        "mpd_reproduced_byte_for_byte": true,
+        "full_default_check": "passed",
+        "errors": [],
+        "verify_seconds": 2.3173072169993247,
+        "verification_status": "valid",
+        "verification_returncode": 0,
+        "verification_error": null
+      }
+    },
+    "v2": {
+      "ldr_sha256": "5892acfacce94f9b209b90cab1c595fed9013106d344ca81dfbea45aea38fb78",
+      "template_version": "train-v2",
+      "features": [
+        "base",
+        "boiler",
+        "cab",
+        "chimney",
+        "face",
+        "wagon",
+        "wheels"
+      ],
+      "bounds": {
+        "size": [
+          35,
+          13,
+          8
+        ],
+        "voxels": 1862
+      },
+      "generation_status": "ok",
+      "report_summary": {
+        "status": "OK",
+        "pieces": 367,
+        "coverage": 1.0,
+        "gap_count": 0,
+        "removed_cells": 0,
+        "source_voxel_count": 1862,
+        "source_covered_count": 1862,
+        "source_gap_count": 0,
+        "islands": 1,
+        "min_stability": 0.9,
+        "build_error_count": 0,
+        "tipping_joint_count": 0,
+        "slopes": 12,
+        "slopes_skipped_symmetry": 0,
+        "symmetry_x_requested": false,
+        "symmetry_clean_skipped": false,
+        "compile_source_voxels": 1862,
+        "retry_dropped_voxels": 0,
+        "retained_source_voxels": 1862,
+        "coverage_vs_source": 1.0,
+        "source_loss": false,
+        "tile_cap_count": 280
+      },
+      "physical_gate": {
+        "measured": true,
+        "physical_measured": true,
+        "parts_measured": true,
+        "parts": 367,
+        "ok": true,
+        "status": "valid",
+        "max_pieces": 400,
+        "max_components": 1,
+        "collisions": 0,
+        "connected_components": 1,
+        "errors": []
+      },
+      "conversion": {
+        "status": "ok",
+        "input_sha256": "5892acfacce94f9b209b90cab1c595fed9013106d344ca81dfbea45aea38fb78",
+        "build_sha256": "475d5d258e4e2be7a82b4f9300cc0e8386ac92035954f872f40d8243e473c577",
+        "mpd_sha256": "f1e80deb1714b916872f71abe946207dc5d7250d031633a2137ada07011f71f5",
+        "mpd_placements_verified": true,
+        "parts": 367,
+        "skipped": 0,
+        "aliases": [
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          },
+          {
+            "source": "3023",
+            "resolved": "3023b",
+            "transform": "identity"
+          }
+        ],
+        "allow_aliases": true,
+        "brickagent_version": "0.1.0",
+        "coordinates": "LDraw natives préservées : positions LDU et matrices row-major"
+      },
+      "verification": {
+        "brickbench_valid": true,
+        "parts": 367,
+        "distinct_parts": 32,
+        "connected_components": 1,
+        "mpd_geometry_reproduced": true,
+        "mpd_reproduced_byte_for_byte": true,
+        "full_default_check": "passed",
+        "errors": [],
+        "verify_seconds": 1.985053030999552,
+        "verification_status": "valid",
+        "verification_returncode": 0,
+        "verification_error": null
+      }
+    }
+  },
+  "protocol": {
+    "oracle": "BrickAgent scripts/verify.py --split model",
+    "brickagent_commit": "b3df55e36c669b22ef089b13db1ee841907d09b3",
+    "bricknet_commit": "23ddd7b1b8759d4c0b20b2a920beef4f8129f82d",
+    "prompt_sha256": "ca0978c4ccae83e7b31acbf37fff1a3ba6aa5577fca6aa430be1e9cd3fb8c477",
+    "metric": "validité physique uniquement ; VQA, ELO et semantic_score non exécutés"
+  },
+  "delta": {
+    "voxels": {
+      "v1": 2086,
+      "v2": 1862,
+      "absolute": -224,
+      "percent": -10.738255
+    },
+    "pieces": {
+      "v1": 368,
+      "v2": 367,
+      "absolute": -1,
+      "percent": -0.271739
+    }
+  },
+  "renders": {
+    "comparison": {
+      "path": "renders/legoCAD-gallery/wagon-comparison.png",
+      "sha256": "81ce0567e0bd1d5382ac15a86fc1184dd00a0a4daba3f0450a724e097684bdad",
+      "bytes": 225214
+    },
+    "v1_contact": {
+      "path": "renders/legoCAD-gallery/train-wagon-v1/contact.png",
+      "sha256": "425e957b9b9228e47d4d40a79d271b3edc877b2d8640ec0528a599e065510b94",
+      "bytes": 253447
+    },
+    "v2_contact": {
+      "path": "renders/legoCAD-gallery/train-wagon-v2/contact.png",
+      "sha256": "df7577070589092261083574cdd0ef449f70be37af8cacf8937c27b74cc14795",
+      "bytes": 255941
+    },
+    "v1_view_45": {
+      "path": "renders/legoCAD-gallery/train-wagon-v1/view_01.png",
+      "sha256": "1e63276f406ff2151065c29dc63473ffa9d1c3ec1b8e6b80c94cd7f9210898d9",
+      "bytes": 38534
+    },
+    "v2_view_45": {
+      "path": "renders/legoCAD-gallery/train-wagon-v2/view_01.png",
+      "sha256": "9439f66cde7b74de4b61811b320d565b1bf513db3aee507078346debfc10b1b3",
+      "bytes": 40853
+    }
+  },
+  "notes": [
+    "L'intérieur du wagon v2 est vide sur deux plaques au-dessus du plancher ; les parois et l'attelage restent connectés.",
+    "La réduction est de 224 voxels (10,738255 %) mais seulement d’une pièce : ne pas présenter ce changement comme une forte optimisation du nombre de pièces.",
+    "Pour v1, physical_measured vaut false et collisions/connected_components sont null, car le gate physique n’avait pas été demandé lors de la génération historique ; les deux LDR ont ensuite été convertis et vérifiés avec le même oracle pour cette comparaison.",
+    "Les rendus sont des images LeoCAD, pas des photographies de constructions physiques ni une mesure sémantique du prompt."
+  ]
+}

@@ -65,13 +65,7 @@ def _record_warning(warnings: list[dict], code: str, exc: Exception) -> None:
 
 def _grid_from_args(args: Any) -> tuple[voxel.VoxelGrid, str]:
     if args.shape:
-        kwargs = {}
-        if args.width and args.shape in ("house", "brick"):
-            kwargs["width"] = args.width
-        elif args.width and args.shape == "castle":
-            kwargs["size"] = args.width
-        elif args.width:
-            kwargs["height"] = args.width
+        kwargs: dict[str, object] = shapes.width_kwargs(args.shape, args.width)
         if args.shape == "mosaic":
             if not args.image:
                 raise ValueError("--shape mosaic nécessite --image")

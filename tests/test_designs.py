@@ -15,6 +15,10 @@ from legocad.voxel import VoxelGrid
 
 PILOTS = ("house", "castle", "rocket")
 LEGACY = ("car", "tree", "spaceship", "diorama", "brick", "duck")
+TRAIN = "train"
+ALL_CATEGORIES = PILOTS + LEGACY + (TRAIN,)
+TRAIN_STRUCTURAL = frozenset({"base", "boiler", "cab", "chimney", "wheels"})
+TRAIN_OPTIONAL = ("face", "wagon", "track")
 
 
 def _strict_report(grid: VoxelGrid, name: str) -> tuple[object, dict, dict]:
@@ -36,15 +40,18 @@ def _strict_report(grid: VoxelGrid, name: str) -> tuple[object, dict, dict]:
 
 
 def test_categories_metadata_and_ldraw_palette() -> None:
-    assert set(DESIGN_CATEGORIES) == set(PILOTS + LEGACY)
-    for category in PILOTS + LEGACY:
+    assert set(DESIGN_CATEGORIES) == set(ALL_CATEGORIES)
+    for category in ALL_CATEGORIES:
         grid, metadata = make_design(category)
         assert isinstance(grid, VoxelGrid)
         assert grid.count() > 0
         assert metadata["category"] == category
-        assert metadata["template_version"] == (
-            "shell-v1" if category in PILOTS else "legacy-v2"
+        expected_version = (
+            "shell-v1" if category in PILOTS
+            else "train-v2" if category == TRAIN
+            else "legacy-v2"
         )
+        assert metadata["template_version"] == expected_version
         assert metadata["seed"] == 0
         assert set(metadata["parameters"]) == {"width", "height", "depth"}
         assert isinstance(metadata["features"], list)
@@ -55,7 +62,7 @@ def test_categories_metadata_and_ldraw_palette() -> None:
 
 
 def test_determinism_and_seed_is_recorded() -> None:
-    for category, seed in (("house", 17), ("castle", 23), ("rocket", 42)):
+    for category, seed in (("house", 17), ("castle", 23), ("rocket", 42), (TRAIN, 31)):
         first_grid, first_meta = make_design(category, seed=seed)
         second_grid, second_meta = make_design(category, seed=seed)
         assert first_grid.to_dict() == second_grid.to_dict()
@@ -92,6 +99,18 @@ def test_limits_and_invalid_inputs() -> None:
             make_design("brick")
         finally:
             designs.MAX_VOXELS = original
+
+
+def test_cli_width_utilise_le_bon_parametre_ou_refuse_une_forme_fixe() -> None:
+    assert shapes.width_kwargs("house", 20) == {"width": 20}
+    assert shapes.width_kwargs("rocket", 20) == {"height": 20}
+    assert shapes.width_kwargs("castle", 20) == {"size": 20}
+    assert shapes.width_kwargs("diorama", 20) == {"size": 20}
+    assert shapes.width_kwargs("train", None) == {}
+    with pytest.raises(ValueError, match="--width non supporté.*train"):
+        shapes.width_kwargs("train", 20)
+    with pytest.raises(ValueError, match="strictement positif"):
+        shapes.width_kwargs("house", 0)
 
 
 def test_features_and_palette_are_effective() -> None:
@@ -179,6 +198,72 @@ def test_valid_feature_selections_are_unchanged() -> None:
         known = sorted(DESIGN_CATEGORIES[category]["features"])
         subset = tuple(known[:2])
         assert designs._feature_names(category, subset) == sorted(subset)
+
+
+@pytest.mark.parametrize(
+    "optional",
+    [
+        (),
+        ("face",),
+        ("wagon",),
+        ("track",),
+        ("face", "wagon"),
+        ("face", "track"),
+        ("wagon", "track"),
+        ("face", "wagon", "track"),
+    ],
+)
+def test_train_huit_combinaisons_autorisees_compilent_strictement(optional) -> None:
+    features = tuple(sorted(TRAIN_STRUCTURAL | frozenset(optional)))
+    grid, metadata = make_design(TRAIN, features=features)
+
+    assert set(metadata["features"]) == TRAIN_STRUCTURAL | frozenset(optional)
+    assert metadata["template_version"] == "train-v2"
+    assert grid.size() == (35 if "wagon" in optional else 24, 13, 8)
+    _strict_report(grid, f"train-{'-'.join(optional) or 'base'}")
+
+
+def test_train_track_est_peint_sans_ajouter_de_cellules() -> None:
+    catalog = DESIGN_CATEGORIES[TRAIN]
+    assert set(catalog["features"]) == TRAIN_STRUCTURAL | {"track"}
+    assert set(catalog["supported_features"]) == TRAIN_STRUCTURAL | set(TRAIN_OPTIONAL)
+
+    plain, _ = make_design(TRAIN, features=tuple(sorted(TRAIN_STRUCTURAL)))
+    tracked, metadata = make_design(
+        TRAIN, features=tuple(sorted(TRAIN_STRUCTURAL | {"track"}))
+    )
+    assert plain.cells.keys() == tracked.cells.keys()
+    assert plain.color_counts() != tracked.color_counts()
+    assert "peints" in metadata["feature_notes"]["track"]
+
+
+def test_train_wagon_a_un_interieur_ouvert_et_des_appuis_continus() -> None:
+    grid, metadata = make_design(
+        TRAIN, features=tuple(sorted(TRAIN_STRUCTURAL | {"wagon"}))
+    )
+
+    # Deux plaques de plancher, deux plaques de parois, puis du vide : aucun
+    # faux « chargement » plein ne doit réapparaître dans le wagon.
+    for x in range(26, 34):
+        for z in range(1, 7):
+            assert (x, 1, z) in grid.cells  # plancher portant les parois
+            for y in (2, 3):
+                assert (x, y, z) not in grid.cells
+    assert (25, 2, 0) in grid.cells  # paroi avant reliée à l'attelage
+    assert (34, 3, 6) in grid.cells  # paroi d'extrémité
+    assert (23, 0, 0) in grid.cells  # attelage porté depuis le sol
+    assert "ouverts" in metadata["feature_notes"]["wagon"]
+
+
+def test_train_refuse_dimensions_variables_et_features_structurelles_absentes() -> None:
+    with pytest.raises(ValueError, match="enveloppe maximale fixe"):
+        make_design(TRAIN, width=34)
+    with pytest.raises(ValueError, match="structurelles.*chimney"):
+        make_design(TRAIN, features=("no_chimney",))
+    with pytest.raises(ValueError, match="structurelles.*base"):
+        make_design(TRAIN, features=tuple(sorted(TRAIN_STRUCTURAL - {"base"})))
+    with pytest.raises(ValueError, match="features inconnues"):
+        make_design(TRAIN, features=("teleport",))
 
 
 def test_house_has_real_door_recessed_windows_and_hollow_interior() -> None:

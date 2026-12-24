@@ -27,8 +27,11 @@ def _safe_path(p) -> str:
 
 
 def _run(args: list[str]) -> None:
+    # Selon la version de Flatpak, ``--filesystem=host`` n'expose pas /tmp.
+    # L'accès explicite corrige les rendus depuis les LEGOCAD_HOME temporaires.
     res = subprocess.run(
-        ["flatpak", "run", "--filesystem=host", "org.leocad.LeoCAD", *args],
+        ["flatpak", "run", "--filesystem=host", "--filesystem=/tmp",
+         "org.leocad.LeoCAD", *args],
         capture_output=True, text=True, cwd=PROJECT, timeout=600, shell=False,
     )
     err = "\n".join(

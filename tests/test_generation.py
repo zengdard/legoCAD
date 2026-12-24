@@ -329,6 +329,76 @@ def test_palette_chateau_utilise_des_roles_reellement_presents(monkeypatch):
     assert designsSpy.calls[0]["palette"] == {"wall": "4", "trim": "15"}
 
 
+def test_train_hors_ligne_une_seule_echelle_et_enveloppe_fixe(monkeypatch):
+    designsSpy = DesignSpy(monkeypatch)
+    result = generate_set(
+        "un train rouge", GenerationConfig(use_llm=False, candidates=3, seed=10)
+    )
+
+    assert len(result.candidates) == 1
+    assert result.candidates[0].metadata["scale"] == 1.0
+    assert designsSpy.calls == [{
+        "category": "train", "width": 35, "height": 13, "depth": 8,
+        "palette": {"body": "4"}, "features": (), "seed": 10,
+    }]
+
+
+def test_train_palette_cinq_roles_et_couleur_excedentaire_en_warning(monkeypatch):
+    designsSpy = DesignSpy(monkeypatch)
+    result = generate_set(
+        "un train rouge, jaune, bleu, vert, noir, blanc",
+        GenerationConfig(use_llm=False, candidates=1),
+    )
+
+    assert designsSpy.calls[0]["palette"] == {
+        "body": "4", "trim": "14", "glass": "1", "wheel": "2", "face": "0",
+    }
+    assert any(
+        "non mappée" in warning and "15" in warning
+        for warning in result.candidates[0].metadata["warnings"]
+    )
+
+
+def test_train_palette_signale_que_la_couleur_n_est_pas_liee_a_l_objet(monkeypatch):
+    DesignSpy(monkeypatch)
+    result = generate_set(
+        "un train rouge avec un wagon vert",
+        GenerationConfig(use_llm=False, candidates=1),
+    )
+
+    assert any(
+        "ordre de rôles" in warning and "wagon" in warning
+        for warning in result.candidates[0].metadata["warnings"]
+    )
+
+
+def test_train_aliases_de_features_et_rails_interdits(monkeypatch):
+    designsSpy = DesignSpy(monkeypatch)
+    result = generate_set(
+        "un train avec un wagon et un visage sans rails",
+        GenerationConfig(use_llm=False, candidates=1),
+    )
+
+    assert designsSpy.calls[0]["features"] == (
+        "base", "boiler", "cab", "chimney", "face", "wagon", "wheels",
+    )
+    assert not any(
+        "non supportée" in warning
+        for warning in result.candidates[0].metadata["warnings"]
+    )
+
+
+def test_train_feature_structurelle_interdite_est_un_echec_explicite():
+    result = generate_set(
+        "un train sans cheminée", GenerationConfig(use_llm=False, candidates=1)
+    )
+    assert result.status == "failed"
+    assert result.best is None
+    assert len(result.candidates) == 1
+    assert "structurelles" in result.candidates[0].error
+    assert result.candidates[0].model is None
+
+
 def test_couleur_excedentaire_produit_un_warning(monkeypatch):
     designsSpy = DesignSpy(monkeypatch)
     result = generate_set(
@@ -780,6 +850,56 @@ def test_reel_gabarit_canard():
     assert best.report_summary()["pieces"] > 0
     assert result.brief.category == "animal"
     json.dumps(result.to_dict())
+
+
+def test_reel_gabarit_train_sans_rails():
+    result = generate_set(
+        "un train rouge sans rails", GenerationConfig(use_llm=False, candidates=3)
+    )
+
+    assert result.status == "ok"
+    assert len(result.candidates) == 1
+    best = result.best
+    assert best is not None and best.kind == "template"
+    assert best.metadata["design_category"] == "train"
+    assert best.metadata["template_version"] == "train-v2"
+    assert set(best.metadata["features"]) == {
+        "base", "boiler", "cab", "chimney", "wheels",
+    }
+    assert best.metadata["category_assessment"] == {
+        "ok": True, "measured": True, "source": "template_metadata",
+    }
+    assert best.evaluation["eligible"] is True
+    report = best.report_summary()
+    assert report["pieces"] > 0
+    assert report["removed_cells"] == 0
+    assert report["coverage_vs_source"] == 1.0
+    assert report["source_loss"] is False
+
+
+def test_reel_train_borne_de_largeur_mesuree_sans_echec_de_gabarit():
+    satisfying = generate_set(
+        "un train rouge",
+        GenerationConfig(use_llm=False, candidates=1, max_width=30),
+    )
+    assert satisfying.status == "ok"
+    assert satisfying.best is not None
+    assert satisfying.best.error is None
+    assert satisfying.best.metadata["parameters"]["width"] == 35
+    assert satisfying.best.metadata["bounds"]["size"][0] == 24
+
+    too_narrow = generate_set(
+        "un train rouge",
+        GenerationConfig(use_llm=False, candidates=1, max_width=20),
+    )
+    assert too_narrow.status == "degraded"
+    assert too_narrow.best is not None
+    assert too_narrow.best.error is None
+    checks = {
+        check["code"]: check["ok"]
+        for check in too_narrow.best.evaluation["objective_checks"]
+    }
+    assert checks["max_width"] is False
 
 
 def test_reel_gabarit_brique_rouge():

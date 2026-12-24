@@ -71,6 +71,18 @@ set LEGO : .ldr, notice, nomenclature, aperçus (make_model.py)
 `--width` est une borne X maximale **conjunctive** avec celle du prompt : la
 plus stricte des deux gagne.
 
+`train-v2` est une exception assumée à la réduction de la cible : son enveloppe
+reste fixe (24×13×8 seul, 35×13×8 avec wagon) et le module de critique mesure
+la borne sur la grille et le modèle compilé. Une locomotive de 24 studs
+satisfait ainsi `max_width=30` ; `max_width=20` produit un candidat `degraded`, pas un faux
+échec de gabarit. `base`/`boiler`/`cab`/`chimney`/`wheels` sont structurels ;
+`face`/`wagon`/`track` sont optionnels ; le wagon a un plancher continu,
+quatre parois et un intérieur vide, et `track` est seulement peint sur le
+châssis. Les catégories explicites priment sur les indices ambigus `engine`,
+`trolley`, `minecart` et `wagon`, qui exigent un contexte ferroviaire. La
+palette positionnelle avertit qu'un `color_present` ne lie pas une couleur à
+un objet précis.
+
 Quand une symétrie X est demandée, `mirror-union-x-v1` est une transformation
 autorisée, pas une preuve de symétrie naturelle. Le brief active aussi
 `BrickifyOptions.preserve_symmetry_x` : un nettoyage qui casserait les couleurs

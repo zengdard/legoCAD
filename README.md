@@ -7,8 +7,9 @@ stabilité simplifiée et l’ordre de montage.
 
 **Version 3.0 — branche de durcissement.** Le code Python généré par un LLM a
 été supprimé : le texte produit une **DSL JSON validée**, jamais du code
-exécuté. Les validations restent internes et simplifiées ; ce dépôt ne prétend
-pas avoir effectué de constructions physiques ou de comparaisons externes.
+exécuté. Les validations internes restent simplifiées ; les runs BrickBench
+décrits plus bas mesurent une validité physique externe, pas une construction
+humaine ni une qualité sémantique VQA/ELO.
 
 ## Démarrage rapide
 
@@ -54,6 +55,16 @@ repli silencieux** : sans clé, ou si le provider échoue, les candidats LLM
 échouent visiblement et le résultat le signale. Une catégorie sans gabarit
 (`robot`, `animal` générique, `unknown`) échoue explicitement hors ligne au
 lieu d’être remplacée par `house`.
+
+Le gabarit `train-v2` ajoute une locomotive compacte (24×13×8 voxels, 35×13×8
+avec wagon), des features structurelles explicites et les options `face`,
+`wagon` et `track`. Le wagon est ouvert : plancher continu, quatre parois et
+intérieur vide. **`track` est peint sur le châssis, pas modélisé comme des
+rails séparés** ; cargaison, personnages et association des couleurs à chaque
+objet ne sont pas déduits. Les mots ambigus (`engine`, `trolley`, `minecart`,
+`wagon`) exigent un contexte ferroviaire et ne reroutent pas une catégorie
+explicite. Les bornes de dimensions sont mesurées sur le modèle réel : une
+contrainte impossible reste `degraded`, sans échelle ni repli inventés.
 
 Options importantes :
 
@@ -228,6 +239,36 @@ garantis. Les diagnostics par candidat et les agrégats par catégorie sont dans
 `benchmarks/brickbench-model-valid-budget-taxonomy.json` ; les méthodes, limites,
 hashs et comparaisons complètes sont dans `docs/BRICKBENCH.md`. Les deux
 baselines schéma 2 restent inchangées.
+
+Le run **train + durcissement** obtient **19 valides physiques sur 100**, 0
+invalide parmi les 19 évalués et 81 non évalués, tous classés `no_template`.
+Les 11 anciens valides sont préservés ; huit prompts sont nouvellement valides
+et les dix prompts `train` passent le validateur amont. `model-022` et `026`
+restent `degraded` pour 8 cellules source perdues ; `model-024` reste
+`degraded` pour couleurs non satisfaites. Cela ne démontre toujours pas
+l’alignement sémantique : VQA, ELO et `semantic_score` restent `null`. Artefact
+`benchmarks/brickbench-model-valid-train.json`, SHA-256
+`54841466f05dd57f3c781ab017c8b7c2086d02db6ede23baa8b5d9e2cc13cc4e` ; les
+baselines précédentes sont inchangées et le manifeste hash désormais les 55
+fichiers Python/JSON du package hors caches.
+
+Le run **`train-v2`** conserve ces 19 valides et ces 81 échecs explicites ;
+ses lignes sont identiques à `train-v1` hors durées de vérification. Nouvel
+artefact : `benchmarks/brickbench-model-valid-train-v2.json`, SHA-256
+`35498320149a452f065990ca90aa16ca81b5d38400947a044b41e222f4ba2aef`.
+
+## Rendus LeoCAD
+
+[La galerie documentée](docs/GALLERY.md) présente huit vues d’un train, d’une
+maison, d’une fusée et d’une voiture, ainsi que la comparaison du wagon :
+
+![Wagon plein train-v1 et wagon ouvert train-v2](docs/images/legoCAD-gallery/wagon-comparison.png)
+
+Le wagon ouvert passe de 2 086 à 1 862 voxels (−10,7 %) avec 368 → 367 pièces ;
+les deux versions sont validées par BrickAgent. La galerie locale complète dans
+`renders/legoCAD-gallery/index.html` contient 46 PNG, les LDR et les métriques.
+Ce répertoire est ignoré par Git ; les six images de la galerie documentée sont
+incluses dans le sdist.
 
 ## Développement
 

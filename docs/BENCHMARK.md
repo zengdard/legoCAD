@@ -168,6 +168,16 @@ reste donc la comparaison directe ; le sous-ensemble apparié, constitué des
 mêmes 31 prompts des deux côtés, isole ensuite l’effet du mode de génération à
 périmètre identique. Les deux lectures sont nécessaires.
 
+La suite figée de 37 prompts ne contient **aucun prompt `train`** : les
+`category_accuracy` ci-dessous ne mesurent donc pas cette nouvelle catégorie.
+Ses alias et cas ambigus sont couverts par les tests unitaires, et ses dix
+prompts BrickBench externes par `benchmarks/brickbench-model-valid-train-v2.json`
+(l’artefact `train-v1` est conservé). Le prompt personnalisé avec wagon ouvert,
+absent des 100 tâches épinglées, est mesuré séparément dans
+`benchmarks/train-wagon-open-comparison.json`. Ces artefacts mesurent uniquement
+la validité physique, pas une exactitude sémantique ; les artefacts internes
+historiques restent inchangés.
+
 ### Mesures dans les artefacts actuels
 
 Contexte : artefacts du 2026-12-24 à 12:42 UTC, suite

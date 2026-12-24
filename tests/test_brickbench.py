@@ -819,11 +819,25 @@ def test_run_benchmark_orchestrates_and_writes_results(tmp_path, monkeypatch):
     assert result["manifest"]["metric_schema"] == "brickbench-model-valid-v2"
     assert result["manifest"]["taxonomy_schema"] == 1
     assert result["manifest"]["artifact_layout"] == "tasks/model-NNN/workspace"
-    assert set(result["manifest"]["legocad_sources_sha256"]) == set(
-        brickbench.LEGOCAD_SOURCE_FILES
-    )
+    package_root = Path(brickbench.__file__).resolve().parent
+    expected_sources = {
+        path.relative_to(package_root).as_posix()
+        for path in package_root.rglob("*")
+        if path.is_file()
+        and path.suffix in {".py", ".json"}
+        and "__pycache__" not in path.parts
+    }
+    assert set(brickbench.LEGOCAD_SOURCE_FILES) == expected_sources
+    assert set(result["manifest"]["legocad_sources_sha256"]) == expected_sources
+    assert {
+        "quality.py", "stability.py", "studs.py", "slopes.py",
+        "build_order.py", "scene.py", "paths.py", "security.py", "shapes.py",
+    } <= expected_sources
     assert result["manifest"]["legocad_sources_sha256"]["brickbench.py"] == hashlib.sha256(
         Path(brickbench.__file__).read_bytes()
+    ).hexdigest()
+    assert result["manifest"]["legocad_sources_sha256"]["shapes.py"] == hashlib.sha256(
+        Path(brickbench.__file__).with_name("shapes.py").read_bytes()
     ).hexdigest()
     assert result["results"][0]["workspace_path"] == "tasks/model-001/workspace"
     assert result["summary"]["total"] == 2

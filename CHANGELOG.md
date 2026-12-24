@@ -46,8 +46,9 @@
 ### Packaging et documentation
 
 - Package `src/legocad`, scripts console, wrappers de compatibilité, `uv.lock`
-  et requirements verrouillés. `MANIFEST.in` inclut aussi dans le sdist les
-  guides, baselines JSON, wrappers `tools/` et suites de tests.
+  et requirements verrouillés. `MANIFEST.in` inclut aussi dans le sdist le
+  changelog, les guides, images de galerie, baselines JSON, wrappers `tools/`
+  et suites de tests.
 - CI multi-Python, tests HTTP/sécurité/CLI, build wheel et Docker.
 - README réécrit, guides de contribution, sécurité, benchmark et validation
   physique. Les benchmarks BrickAgent sont distingués de la construction
@@ -63,6 +64,35 @@
   (`dsl.py`) ; les candidats LLM tournent avec `allow_heuristic_fallback=False`.
   Aucun repli silencieux : clé provider absente ou erreur LLM = échec visible,
   jamais `house` par défaut.
+- Nouveau gabarit `train-v1` : locomotive 24×13×8, enveloppe 35×13×8 avec
+  wagon, features structurelles `base`/`boiler`/`cab`/`chimney`/`wheels` et
+  options `face`/`wagon`/`track`. Les rails sont peints sur le châssis ; le
+  wagon ne déduit ni cargaison ni personnages. Huit combinaisons d'options
+  passent la compilation réelle. La palette positionnelle avertit qu'un check
+  de couleur ne prouve pas son association à un objet.
+- **`train-v2`, wagon ouvert** : plancher continu, quatre parois et intérieur
+  réellement vide, sans perdre l’attelage ni les appuis. Sur le prompt
+  personnalisé wagon + visage, les deux LDR sont validés par BrickAgent ;
+  le volume passe de 2 086 à 1 862 voxels (−10,738255 %) et le nombre de
+  pièces de 368 à 367 (−0,271739 %). Le run complet conserve 19/100 valides,
+  avec des lignes identiques à `train-v1` hors durées. Artefacts :
+  `benchmarks/brickbench-model-valid-train-v2.json` et
+  `benchmarks/train-wagon-open-comparison.json`.
+- **Rendus LeoCAD** : `--filesystem=/tmp` s’ajoute à `--filesystem=host` pour
+  rendre les LDR des répertoires temporaires. `docs/GALLERY.md` et
+  `docs/images/legoCAD-gallery/` documentent la comparaison et huit vues de
+  quatre sets ; la galerie locale `renders/legoCAD-gallery/index.html`
+  contient 46 PNG et un manifeste de 69 fichiers avec hashes.
+- Validation finale de ce chantier : **697 tests réussis**, Ruff global vert,
+  mypy strict sur 14 modules, artefacts et rendus revérifiés, puis wheel et
+  sdist reconstruits avec smoke test de la wheel installée.
+- Le brief ferroviaire distingue alias explicites et indices contextuels :
+  `engine` exige deux co-indices, les autres mots ambigus en exigent un, et une catégorie
+  explicite (`robot`, `château`, `maison`...) n'est pas reroutée. La stratégie
+  legacy partage cette désambiguïsation au lieu de replier un train sur
+  `house`. À échelle 1, les bornes `max_*` sont mesurées sur le modèle réel au
+  lieu de déformer l'enveloppe fixe ; `--width` refuse explicitement les formes
+  fixes au lieu de produire un `TypeError`.
 - Critère de sélection : `selection_score` (0,60 objectif + 0,40 design) parmi
   les candidats éligibles (`valid`, couverture compilée complète sans gap, aucun
   voxel source perdu pendant une reprise et aucun check objectif faux) ; sinon
@@ -161,6 +191,25 @@
   Validation finale : **655 tests réussis, 2 ignorés**, Ruff global vert, mypy
   strict sur 14 modules et 2 tests BrickAgent réels ; les 20 sources hashées,
   les 100 lignes et les 11 triplets LDR/MPD/vérification ont été relus.
+
+- **Gabarit train + durcissement (2026-12-24)** : le run schéma 3 obtient
+  **19 valides / 0 invalide / 81 non évalués**, soit `valid_rate=0,19`. Les 11
+  anciens valides sont tous préservés, huit prompts sont nouvellement valides
+  et les dix prompts `train` passent l'oracle amont. `model-023` et `025` sont
+  reroutés sans régression ; exactement dix routages changent (`021` à `030`).
+  Les 81 échecs restants sont des `no_template` explicites. `model-022` et
+  `026` restent `degraded` (`removed_cells=8`, `coverage_vs_source=0.995019`) ;
+  `model-024` reste `degraded` (couleur 26 non mappée, checks 26 et 5 faux).
+  VQA/ELO/`semantic_score` restent `null`. Artefact :
+  `benchmarks/brickbench-model-valid-train.json`, SHA-256
+  `54841466f05dd57f3c781ab017c8b7c2086d02db6ede23baa8b5d9e2cc13cc4e`.
+- Le manifeste BrickBench hash désormais les **55 fichiers Python/JSON du
+  package hors caches**, liste dérivée automatiquement au lieu d'une liste
+  manuelle qui omettait `shapes.py`, la stabilité, la qualité ou les pentes.
+  Validation : **695 tests réussis**, y compris les deux intégrations
+  BrickAgent réelles, Ruff global vert, mypy strict sur 14 modules ; les 19
+  triplets LDR/MPD/vérification, les comptes de pièces et les hashs historiques
+  ont été relus indépendamment. Les baselines précédentes sont inchangées.
 
 ### Corrections issues de la revue indépendante
 

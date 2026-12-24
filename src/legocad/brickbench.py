@@ -54,28 +54,17 @@ APPROVED_PART_ALIASES = {
     "3665": "3665a",
     "4032": "4032a",
 }
-LEGOCAD_SOURCE_FILES = (
-    "brickbench.py",
-    "brief.py",
-    "brickify.py",
-    "build_catalog.py",
-    "config.py",
-    "critic.py",
-    "designs.py",
-    "generation.py",
-    "generation_cli.py",
-    "ldr_io.py",
-    "ldraw_model.py",
-    "make_model.py",
-    "part_rules.py",
-    "physical_gate.py",
-    "provenance.py",
-    "snot.py",
-    "taxonomy.py",
-    "text_to_voxel.py",
-    "voxel.py",
-    "data/pieces_catalog.json",
-)
+_PACKAGE_ROOT = Path(__file__).resolve().parent
+# Empreinte exhaustive du code et des données JSON du package : une liste
+# manuelle omettait des modules déterminants (stabilité, qualité, pentes...).
+# Les caches et les ressources de rendu, inutilisés par ce runner, sont exclus.
+LEGOCAD_SOURCE_FILES = tuple(sorted(
+    path.relative_to(_PACKAGE_ROOT).as_posix()
+    for path in _PACKAGE_ROOT.rglob("*")
+    if path.is_file()
+    and path.suffix in {".py", ".json"}
+    and "__pycache__" not in path.parts
+))
 
 Vector3 = tuple[float, float, float]
 Matrix3 = tuple[
