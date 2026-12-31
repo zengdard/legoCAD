@@ -53,7 +53,7 @@ cryptography==51.0.1
     #   pyjwt
 cyclonedx-python-lib==11.14.0
     # via pip-audit
-cyclopts==5.9.0
+cyclopts==5.10.0
     # via fastmcp-slim
 defusedxml==0.7.1
     # via py-serializable
