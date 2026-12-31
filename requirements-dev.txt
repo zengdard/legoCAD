@@ -33,7 +33,7 @@ cachecontrol==0.15.0
     # via pip-audit
 cachetools==8.0.5
     # via py-key-value-aio
-caio==1.0.0
+caio==1.0.1
     # via aiofile
 certifi==2026.11.20
     # via
