@@ -212,7 +212,7 @@ pyperclip==1.11.0
     # via fastmcp-slim
 pytest==9.2.0
     # via legocad
-python-dotenv==1.2.4
+python-dotenv==1.2.5
     # via
     #   fastmcp-slim
     #   pydantic-settings
